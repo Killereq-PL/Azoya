@@ -19,6 +19,9 @@ class Dialog_parser
 public:
     Dialog_manager Parse(std::wstring_view buffor, size_t & pos);
 
+    static void Parse_fonts(const std::filesystem::path & path);
+    static sf::Font & Get_font(uint32_t id);
+
 private:
     void Parse_line(std::wstring_view line);
 
@@ -37,6 +40,8 @@ private:
     std::vector<std::wstring_view> tmp_input_texts{};
     std::vector<uint32_t> tmp_input_results{};
 
+    static std::vector<sf::Font> fonts;
+
     Dialog_color_set currently_parsed_set{};
     uint32_t current_set_id{};
 
@@ -51,7 +56,6 @@ private:
     enum class Line_mode
     {
         NONE,
-        FONT_PATH,
         DIALOG_TEXTURE_PATH,
         VARIANT_SIZE,
         NAME_DECLARATION,

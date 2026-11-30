@@ -1,13 +1,11 @@
 0 0 340 750
 
-../../../fonts/kowboj.ttf
-
 #0-Hello 1-Sad 2-Yupii 
 ../../../img/anonim.png
 #Texture variant size
 600 850
 
-^0^
+^0: 0^
 {Kowboj}
 #Dialog background color
 0 0 255
@@ -22,27 +20,12 @@
 #Input text color
 0 0 0
 
-^1^
-{Nie Kowboj}
-#Dialog background color
-0 0 0
-#Dialog border color
-100 200 255
-#Dialog text color
-255 255 255
-#Input background color
-255 0 0
-#Input border color
-255 100 100
-#Input text color
-0 0 0
 
-%1%
+%0%
 [1: 0] Czołem partnerze! ~2~
 [2: 2] Nie widział ty może gdzie mojej walizki? ~3~
 [3: 0] W tym miejscu jest większy rozgardiasz niż w saloonie... ~4~
 [4: 0] Nigdy więcej nie latam tym ,,Rayanerem''... ~5~
-%0%
 [5: 1] Przez ten cały bajzel spóznię się na moje rancho... ~6~
 [6: 2] Moja kura Koko na mnie czeka! ~7~
 [7: 1] Biedaczka strasznie się stresuje przez ten film w którym ma zagrać. ~8~

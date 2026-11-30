@@ -1,9 +1,60 @@
 #include <Azoya/dialog/dialog_parser.hpp>
+#include <fstream>
+
+std::vector<sf::Font> azoya::Dialog_parser::fonts{};
+
+sf::Font & azoya::Dialog_parser::Get_font(uint32_t id)
+{
+    return fonts[id];
+}
+
+void azoya::Dialog_parser::Parse_fonts(const std::filesystem::path& path)
+{
+    std::wifstream file;
+    file.imbue(std::locale("C.UTF-8"));
+    file.open(path);
+    if(!file)
+    {
+        std::cerr << "FAIL TO OPEN FILE!\n";
+    }
+
+    std::wostringstream ss{};
+    ss << file.rdbuf();
+
+    std::wstring buffor = ss.str();
+
+    std::wstring_view buffer_view = buffor;
+
+    size_t pos{};
+    while(pos < buffer_view.size())
+    {
+        size_t end = buffer_view.find('\n', pos);
+        if(end == std::wstring_view::npos) end = buffer_view.size();
+
+        std::wstring_view line = buffer_view.substr(pos, end - pos);
+        if(line.size() == 0 || line[0] == '#') //If line empty or comment = skip.
+        {
+            pos = end + 1;
+            continue;
+        }
+
+        std::wstring_convert<std::codecvt_utf8<wchar_t>> conv;
+        auto path = std::filesystem::path{conv.to_bytes(line.data(), line.data() + line.size())};
+
+        fonts.push_back({});
+        if(!fonts.back().openFromFile(path))
+        {
+            std::cerr << "ERROR::DIALOG_PARSER::Failed to open font from file!\n";
+        }
+
+        pos = end + 1;
+    }
+}
 
 azoya::Dialog_manager azoya::Dialog_parser::Parse(std::wstring_view buffor, size_t & pos)
 {
     current_manager = Dialog_manager{};
-    line_mode = Line_mode::FONT_PATH;
+    line_mode = Line_mode::DIALOG_TEXTURE_PATH;
     name = L"";
     is_name = false;
 
@@ -70,30 +121,14 @@ void azoya::Dialog_parser::Parse_line(std::wstring_view line)
         {
             break;
         }
-        case Line_mode::FONT_PATH:
-        {
-            std::wstring_convert<std::codecvt_utf8<wchar_t>> conv;
-            auto path = std::filesystem::path{conv.to_bytes(line.data(), line.data() + line.size())};
-
-            if(!current_manager.font.openFromFile(path))
-            {
-                std::wcerr << "ERROR::DIALOG_PARSER::Failed to open font: " << line << '\n';
-            }
-
-            std::clog << "Font: " << current_manager.font.getInfo().family << '\n';
-
-            current_manager.dialog_box.Init(name, current_manager.font, sf::Color::Cyan, sf::Color::Green, is_name);
-            current_manager.input_box.Init(current_manager.font, sf::Color::Cyan, sf::Color::Green);
-
-            line_mode = Line_mode::DIALOG_TEXTURE_PATH;
-            break;
-        }
         case Line_mode::DIALOG_TEXTURE_PATH:
         {
             if(!current_manager.texture.loadFromFile(line))
             {
                 std::wcerr << "ERROR::NPC_PARSER::Failed to texture font: " << line << '\n';
             }
+
+            std::clog << "\nTexture size:" << current_manager.texture.getSize().x << ' ' << current_manager.texture.getSize().y << '\n';
             current_manager.sprite.setTexture(current_manager.texture, true);
 
             line_mode = Line_mode::VARIANT_SIZE;
@@ -123,7 +158,12 @@ void azoya::Dialog_parser::Parse_line(std::wstring_view line)
         }
         case Line_mode::DIALOG_COLOR_SET_DECLARATION:
         {
-            std::clog << "New color set!\n";
+            auto id_end_pos = line.find_first_of(L":");
+            auto font_id_start_pos = line.find_first_not_of(L": ", id_end_pos);
+            auto font_id_end_pos = line.find_first_of(L" >", font_id_start_pos);
+            auto font_id_str = line.substr(font_id_start_pos, font_id_end_pos - font_id_start_pos);
+
+            Convert_string_to_number(font_id_str, currently_parsed_set.font_id, "Font id");
 
             line_mode = Line_mode::NAME_DECLARATION;
             break;
@@ -138,7 +178,6 @@ void azoya::Dialog_parser::Parse_line(std::wstring_view line)
             is_name = !(name == L"");
 
             current_manager.names.push_back( name );
-            current_manager.dialog_box.Set_name( current_manager.names.front() );
 
             line_mode = Line_mode::DIALOG_BOX_BACKGROUND_COLOR;
             break;
@@ -202,6 +241,13 @@ void azoya::Dialog_parser::Parse_line(std::wstring_view line)
 
             current_manager.color_sets.push_back( currently_parsed_set );
 
+            if(current_manager.color_sets.size() == 1)
+            {
+                current_manager.Change_color_set( current_manager.color_sets[0] );
+                current_manager.dialog_box.Set_name( current_manager.names.front() );
+                current_manager.input_box.Init( Get_font(current_manager.color_sets[0].font_id), current_manager.color_sets[0].dialog_bg_color, current_manager.color_sets[0].dialog_border_color);
+            }
+
             line_mode = Line_mode::NONE;
             break;
         }
@@ -229,7 +275,6 @@ void azoya::Dialog_parser::Parse_line(std::wstring_view line)
             auto id_end_pos = line.find_first_of(':');
 
             auto id = line.substr(id_start_pos, id_end_pos - id_start_pos);
-            std::wclog << "ID: " << id << '\n';
 
             Convert_string_to_number(id, current_id, "Dialog id");
 
@@ -245,8 +290,6 @@ void azoya::Dialog_parser::Parse_line(std::wstring_view line)
 
             if(dialog != L"")
             {
-                std::wclog << "Dialog: " << dialog << '\n';
-
                 new_node.dialog_text_id = current_manager.dialog_box.Add_dialog_option(dialog);
             }
             else
@@ -264,16 +307,12 @@ void azoya::Dialog_parser::Parse_line(std::wstring_view line)
                 auto event_id_str = line.substr(event_id_start_pos, event_id_end_pos - event_id_start_pos);
                 uint32_t event_id{};
 
-                std::wclog << "EVENT INCLUDED: " << event_id_str << '\n';
-
                 Convert_string_to_number(event_id_str, event_id, "Event id");
 
                 new_node.event_id = event_id;
             }
 
             auto next_id = line.substr(next_id_start_pos, next_id_end_pos - next_id_start_pos);
-
-            std::wclog << "Next id: " << next_id << " -> " << line[next_id_end_pos] << '\n';
 
             if(next_id[0] == '?')
             {

@@ -5,14 +5,14 @@ using namespace azoya;
 
 void azoya::Dialog_box::Init(const sf::String & name, const sf::Font & font, sf::Color background_color, sf::Color border_color, bool is_name_enabled, std::optional<std::reference_wrapper<sf::Sound>> letter_sound)
 {
-    this->font = font;
+    this->font = &font;
 
     box.setFillColor( background_color );
     box.setOutlineThickness(8);
     box.setOutlineColor(border_color);
 
     box.setSize({1000, 400});
-    box.setPosition({100, 270});
+    box.setPosition({100, 300});
 
     current_animation_text.setFont(font);
     current_animation_text.setCharacterSize(35);
@@ -32,7 +32,7 @@ void azoya::Dialog_box::Init(const sf::String & name, const sf::Font & font, sf:
     name_box.setOutlineColor( border_color );
     name_box.setOutlineColor(border_color);
 
-    this->name.setPosition( name_box.getPosition() + sf::Vector2f{20, 0} );
+    this->name.setPosition( name_box.getPosition() + sf::Vector2f{20, -50} );
 
     if(letter_sound)
     {
@@ -62,7 +62,6 @@ void azoya::Dialog_box::Update()
             if(current_animation_letter_id >= dialogs_content[current_dialog_id].getString().getSize())
             {
                 current_animation_letter_id = 0;
-                current_animation_text.setString("");
                 is_animation_running = false;
                 animation_clock.stop();
             }
@@ -79,7 +78,7 @@ void azoya::Dialog_box::Update()
 
 uint32_t azoya::Dialog_box::Add_dialog_option(const sf::String & content)
 {
-    dialogs_content.emplace_back(font, content);
+    dialogs_content.emplace_back(*font, content);
     dialogs_content.back().setCharacterSize(35);
     dialogs_content.back().setFillColor( sf::Color::Black );
     dialogs_content.back().setPosition( (box.getPosition() + sf::Vector2f{5, 5}) );
@@ -140,7 +139,7 @@ void azoya::Dialog_box::Set_position(sf::Vector2f new_position)
     }
     current_animation_text.setPosition( new_position + sf::Vector2f{5, 5} );
     name_box.setPosition( box.getPosition() - sf::Vector2f{ 0, name_box.getSize().y + name_box.getOutlineThickness() } );
-    this->name.setPosition( name_box.getPosition() + sf::Vector2f{20, -10} );
+    this->name.setPosition( name_box.getPosition() + sf::Vector2f{20, 0} );
 }
 
 void azoya::Dialog_box::Set_size(sf::Vector2f new_size)
@@ -158,6 +157,18 @@ void azoya::Dialog_box::Set_size(sf::Vector2f new_size)
     current_animation_letter_id = 0;
     current_animation_text.setString("");
     animation_clock.restart();
+}
+
+void azoya::Dialog_box::Set_font(const sf::Font& new_font)
+{
+    this->font = &new_font;
+
+    for(auto & text : dialogs_content)
+    {
+        text.setFont( new_font );
+    }
+    current_animation_text.setFont( new_font );
+    name.setFont( new_font );
 }
 
 void azoya::Dialog_box::Set_background_color(sf::Color new_color)
@@ -180,7 +191,7 @@ void azoya::Dialog_box::Set_text_color(sf::Color new_color)
     }
 
     current_animation_text.setFillColor( new_color );
-     name.setFillColor( new_color );
+    name.setFillColor( new_color );
 }
 
 void azoya::Dialog_box::Set_color_set(const Dialog_color_set & color_set)
@@ -199,7 +210,6 @@ void azoya::Dialog_box::Set_color_set(const Dialog_color_set & color_set)
     current_animation_text.setFillColor( color_set.dialog_text_color );
     name.setFillColor( color_set.dialog_text_color );
 }
-
 
 void azoya::Dialog_box::Set_character_size(uint16_t new_size)
 {
@@ -221,14 +231,7 @@ void azoya::Dialog_box::draw(sf::RenderTarget & target, sf::RenderStates states)
         target.draw(name, states);
     }
 
-    if(is_animation_running)
-    {
-        target.draw(current_animation_text);
-    }
-    else
-    {
-        target.draw(dialogs_content[current_dialog_id], states);
-    }
+    target.draw(current_animation_text, states);
 }
 
 void azoya::Dialog_box::Unformat_text(uint32_t which)
@@ -246,16 +249,16 @@ void azoya::Dialog_box::Format_text(uint32_t which)
 
     std::clog << "FORMAT: box size: " << box_length << '\n';
 
-    sf::Text line{font};
+    sf::Text line{*font};
     sf::Text copy = dialogs_content[ which ];
-    sf::Text word{font};
+    sf::Text word{*font};
 
     line.setString("");
     dialogs_content[ which ].setString("");
     word.setString("");
 
     line.setCharacterSize( dialogs_content[ which ].getCharacterSize() );
-    word.setCharacterSize( word.getCharacterSize() );
+    word.setCharacterSize( dialogs_content[ which ].getCharacterSize() );
 
     for(auto c : copy.getString())
     {

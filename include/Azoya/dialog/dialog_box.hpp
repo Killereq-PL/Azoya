@@ -31,6 +31,8 @@ public:
     void Set_position(sf::Vector2f new_position);
     void Set_size(sf::Vector2f new_size);
 
+    void Set_font(const sf::Font & new_font);
+
     void Set_background_color(sf::Color new_color);
     void Set_outline_color(sf::Color new_color);
     void Set_text_color(sf::Color new_color);
@@ -52,15 +54,16 @@ private:
 
     sf::RectangleShape box{};
     sf::RectangleShape name_box{};
-    sf::Font font{};
+    sf::Font tmp_font{};
+    const sf::Font * font{};
 
-    sf::Text name{font};
+    sf::Text name{tmp_font};
 
     sf::Clock animation_clock{};
     sf::Time letter_apperence_durration{ sf::seconds(0.1) };
     std::vector<sf::Text> dialogs_content{};
 
-    sf::Text current_animation_text{font};
+    sf::Text current_animation_text{tmp_font};
     uint64_t current_animation_letter_id{};
 
     std::optional<std::reference_wrapper<sf::Sound>> letter_sound{};

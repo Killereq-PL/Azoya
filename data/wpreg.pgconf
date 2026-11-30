@@ -1,13 +1,11 @@
 0 0 340 750
 
-../../../fonts/kowboj.ttf
-
 #0-Hello 1-Sad 2-Yupii 
 ../../../img/anonim.png
 #Texture variant size
 600 850
 
-^0^
+^0: 0^
 {Matka w ciąży}
 #Dialog background color
 0 0 255

@@ -1,11 +1,9 @@
-../../../fonts/kowboj.ttf
-
 #0-NOTHING 1-SADDLE 2-ALBUM 3-SHIRT 4-LASSO 5-REVEAL
 ../../../img/cowboy_items.png
 #Texture variant size
 550 680
 
-^0^
+^0: 0^
 {}
 #Dialog background color
 200 150 0

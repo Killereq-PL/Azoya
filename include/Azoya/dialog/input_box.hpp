@@ -32,6 +32,8 @@ public:
     void Set_outline_color(sf::Color new_color);
     void Set_text_color(sf::Color new_color);
 
+    void Set_font(const sf::Font & new_font);
+
     void Set_color_set(const Dialog_color_set & color_set);
 
 private:
@@ -44,7 +46,7 @@ private:
 
     virtual void draw(sf::RenderTarget & target, sf::RenderStates strates) const override;
 
-    sf::Font font{};
+    const sf::Font * font{};
 
     std::vector<Option_pack> options_packs{};
 

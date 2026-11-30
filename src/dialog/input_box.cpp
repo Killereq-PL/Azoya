@@ -14,7 +14,7 @@ void azoya::Input_box::Init(const sf::Font & font, sf::Color background_color, s
 
     sf::Vector2f box_size = {main_box.getSize().x, main_box.getSize().y / 2};
 
-    this->font = font;
+    this->font = &font;
 
     this->background_color = background_color;
     this->border_color = border_color;
@@ -78,7 +78,7 @@ uint32_t azoya::Input_box::Add_option_pack(std::initializer_list<std::wstring_vi
 
         next_box_offset.y += box_size.y;
 
-        option_pack.texts.emplace_back(font);
+        option_pack.texts.emplace_back(*font);
         auto & text = option_pack.texts.back();
         text.setString( texts.begin()[i] );
         text.setCharacterSize(35);
@@ -114,7 +114,7 @@ uint32_t azoya::Input_box::Add_option_pack(std::span<std::wstring_view> texts, s
 
         next_box_offset.y += box_size.y;
 
-        option_pack.texts.emplace_back(font);
+        option_pack.texts.emplace_back(*font);
         auto & text = option_pack.texts.back();
         text.setString( texts[i] );
         text.setCharacterSize(35);
@@ -185,6 +185,25 @@ void azoya::Input_box::Set_text_color(sf::Color new_color)
         for(auto & text : pack.texts)
         {
             text.setFillColor( new_color );
+        }
+    }
+}
+
+void azoya::Input_box::Set_font(const sf::Font & new_font)
+{
+    this->font = &new_font;
+
+    for(uint32_t i{}; i < options_packs.size(); i++)
+    {
+        auto & texts = options_packs[i].texts;
+        auto & boxes = options_packs[i].boxes;
+
+        for(uint32_t j{}; j < options_packs[i].texts.size(); j++)
+        {
+            texts[j].setFont(new_font);
+            texts[j].setCharacterSize(35);
+            texts[j].setPosition(( boxes[j].getPosition() + sf::Vector2f{5, -5} ));
+            texts[j].setFillColor(text_color);
         }
     }
 }

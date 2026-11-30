@@ -10,13 +10,9 @@ void azoya::Game::Setup()
 {
     Dialog_manager::event_manager = this;
 
-    auto modes = sf::VideoMode::getFullscreenModes();
-    for(auto mode : modes)
-    {
-        std::clog << "Mode: " << mode.size.x << " " << mode.size.y << '\n';
-    }
-
     window.create(sf::VideoMode{ {1920, 1080} }, "Azoya", sf::Style::Default, sf::State::Fullscreen);
+
+    Dialog_parser::Parse_fonts("../../../fonts/setup.mkconf");
 
     if(!Npc::world_texture.loadFromFile("../../../img/world_sprites.png"))
     {
@@ -43,14 +39,26 @@ void azoya::Game::Setup()
     mother_npc = Npc::parser.Parse_npc_config_file("../../../data/wpreg.pgconf");
     //superstar_npc = Npc::parser.Parse_npc_config_file("../../../data/superstar.pgconf");
     //super_fan_npc = Npc::parser.Parse_npc_config_file("../../../data/super_fan.pgconf");
+    elder_npc = Npc::parser.Parse_npc_config_file("../../../data/stary.pgconf");
+
+
+    cowboy_npc.dialog_manager->sprite.setTexture(cowboy_npc.dialog_manager->texture, true);
+    cowboy_npc.dialog_manager->sprite.setTextureRect(cowboy_npc.dialog_manager->tex_changer.Get_variant_rect(0));
+
+    mother_npc.dialog_manager->sprite.setTexture(mother_npc.dialog_manager->texture, true);
+    mother_npc.dialog_manager->sprite.setTextureRect(mother_npc.dialog_manager->tex_changer.Get_variant_rect(0));
+
+    elder_npc.dialog_manager->sprite.setTexture(elder_npc.dialog_manager->texture, true);
+    elder_npc.dialog_manager->sprite.setTextureRect(elder_npc.dialog_manager->tex_changer.Get_variant_rect(0));
 
     active_npcs[0] = &cowboy_npc;
     active_npcs[1] = &mother_npc;
-    // active_npcs[2] = &superstar_npc;
+    active_npcs[2] = &elder_npc;
     // active_npcs[3] = &super_fan_npc;
 
     cowboy_npc.world_sprite.setPosition({475, 400});
     mother_npc.world_sprite.setPosition({850, 400});
+    elder_npc.world_sprite.setPosition({1200, 400});
     // superstar_npc.world_sprite.setPosition({800, 400});
     // super_fan_npc.world_sprite.setPosition({1050, 400});
 
@@ -109,6 +117,14 @@ void azoya::Game::Setup()
 
     super_fan_npc.dialog_manager->dialog_box.Set_text_speed( Dialog_box::Text_speed::FAST );
 */
+
+    //Elder setup
+    elder_npc.dialog_manager->sprite.setPosition({600, 0});
+
+    elder_npc.dialog_manager->dialog_box.Set_size({1680, 240});
+    elder_npc.dialog_manager->dialog_box.Set_position( {120, 750} );
+
+    elder_npc.dialog_manager->dialog_box.Set_text_speed( Dialog_box::Text_speed::SLOW );
 
     if(!suitcase_icons_textures.loadFromFile("../../../img/suitcase_icons.png"))
     {

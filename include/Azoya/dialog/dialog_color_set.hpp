@@ -15,6 +15,8 @@ struct Dialog_color_set
     sf::Color input_bg_color{};
     sf::Color input_border_color{};
     sf::Color input_text_color{};
+
+    uint32_t font_id{};
 };
 
 }

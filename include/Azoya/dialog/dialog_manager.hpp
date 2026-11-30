@@ -26,6 +26,7 @@ public:
 
     sf::Texture texture{};
     sf::Sprite sprite{texture};
+    Texture_changer tex_changer{};
 
     static Dialog_parser parser;
     static Event_manager * event_manager;
@@ -46,7 +47,7 @@ private:
     uint32_t input_offset{};
     uint32_t event_offset{};
 
-    uint32_t last_color_set_id{};
+    int64_t last_color_set_id{-1};
 
     std::unordered_map<uint32_t, std::wstring> events_name{};
     std::unordered_map<std::wstring, uint> event_bookmarks{};
@@ -54,9 +55,7 @@ private:
     std::vector<Dialog_color_set> color_sets{};
     std::vector<sf::String> names{};
 
-    Texture_changer tex_changer{};
-
-    sf::Font font{};
+    sf::Font * font{};
 
     friend class Dialog_parser;
 };

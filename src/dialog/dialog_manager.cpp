@@ -106,6 +106,8 @@ void azoya::Dialog_manager::Click(sf::Vector2f mouse_pos)
             {
                 Change_color_set( color_sets[ graf[current_node_id].color_set_id ] );
                 dialog_box.Set_name( names[ graf[current_node_id].color_set_id ] );
+
+
             }
             last_color_set_id = graf[current_node_id].color_set_id;
 
@@ -141,7 +143,9 @@ void azoya::Dialog_manager::React_to_dialog_event(std::wstring_view event_name)
 void azoya::Dialog_manager::Change_color_set(Dialog_color_set & color_set)
 {
     dialog_box.Set_color_set( color_set );
+    dialog_box.Set_font( Dialog_parser::Get_font( color_set.font_id ) );
     input_box.Set_color_set( color_set );
+    input_box.Set_font( Dialog_parser::Get_font( color_set.font_id ) );
 }
 
 std::wstring_view azoya::Dialog_manager::Node_mode_to_string(Node_mode mode)

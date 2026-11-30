@@ -1,15 +1,28 @@
 0 0 340 750
 
 
-../../../fonts/kowboj.ttf
-
 #0-Hello 1-Sad 2-Yupii 
-../../../img/anonim.png
+../../../img/Dziadek.png
 #Texture variant size
 600 850
 
-^0^
+^0: 1^
 {Starszy mężczyzna}
+#Dialog background color
+182 182 182
+#Dialog border color
+142 142 142
+#Dialog text color
+0 0 0
+#Input background color
+100 100 100
+#Input border color
+150 150 150
+#Input text color
+0 0 0
+
+^1: 0^
+{}
 #Dialog background color
 0 0 255
 #Dialog border color
@@ -23,15 +36,17 @@
 #Input text color
 0 0 0
 
-[1: 0] Przeklęte lotniska! ~2~
+%0%
+[1: 4] Przeklęte lotniska! ~2~
 [2: 1] Za moich czasów wszystko chodziło jak w zegarku! ~3~
-[3: 0] Za moich czasów wszystko chodziło jak w zegarku! ~4~
-[4: 1] To współczesne pokolenie zginie... Nic już nie potrafią robić... ~5~
-[5: 1] Mój wnuk nie potrafi nawet krowy wydoić... Ani zegarka nastwić! ~6~
-[6: 0] Tylko siedzicie w tych telefonach... ~7~
-[7: 0] Przyjdzie wojna i jak niby chcecie sobie poradzić?! ~8~
-[8: 1] Odchodzisz zmieszany... ~9~
-[9: 1] ~10~
-[10: 0] Za moich czasów walizki się nie gubiły! ~9~
+[3: 4] To współczesne pokolenie zginie... Nic już nie potrafią robić... ~4~
+[4: 2] Mój wnuk nie potrafi nawet krowy wydoić... Ani zegarka nastwić! ~5~
+[5: 3] Tylko siedzicie w tych telefonach... ~6~
+[6: 3] Przyjdzie wojna i jak niby chcecie sobie poradzić?! ~7~
+%1%
+[7:  0] Odchodzisz zmieszany... ~8~
+%0%
+[8: 1] ~9~
+[9: 1] Za moich czasów walizki się nie gubiły! ~8~
 
 
