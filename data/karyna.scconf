@@ -1,0 +1,57 @@
+#0-NOTHING 1-CLOATS 2-TELEPHONE 3-DIARY_CLOSE 4-DIARY_OPEN 5-COIN 6-JAT 7-BRAINROT
+../../../img/cowboy_items.png
+#Texture variant size
+550 680
+
+^0: 0^
+{}
+#Dialog background color
+200 30 226
+#Dialog border color
+110 40 120
+#Dialog text color
+0 0 0
+#Input background color
+200 30 226
+#Input border color
+110 40 120
+#Input text color
+0 0 0
+
+[1: 0] Co chcesz zbadać w walizce? ~?1~
+
+#Lasso
+[2: 4] Lasso wygląda na mocno zużyte. ~3~
+[3: 4] Ktoś musiał go intensywnie używać. ~?1~
+
+#Siodło
+[4: 1] Siodło wygląda nowe. ~5~
+[5: 1] Zupełnie jakby nie zostało nigdy zużyte... ~?1~
+
+#Koszula
+[6: 3] Koszula jest brudna od piasku, błota i... piór... ~?1~
+
+#Album
+[7: 2] Stary album z zdjęciami. ~8~
+[8: 2] Czy chcesz go otworzyc? ~?2~
+
+[9: 5] Chyba wiesz kto może być właścicielem tej walizki... ~10 &1~
+[10: 0] ~11~
+[11: 0] Chyba już wiesz kto jest właścicielem tej walizki. ~10~
+
+@@@@@
+
+?1: 0?
+~2~ Lasso
+~4~ Siodlo
+~6~ Koszulę
+~7~ Album
+~0~ Odejdź
+?
+
+?2: 2?
+~9~ Tak
+~1~ Nie
+?
+
+&1& W1 find

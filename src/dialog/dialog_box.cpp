@@ -3,7 +3,7 @@
 
 using namespace azoya;
 
-void azoya::Dialog_box::Init(const sf::String & name, const sf::Font & font, sf::Color background_color, sf::Color border_color, bool is_name_enabled, std::optional<std::reference_wrapper<sf::Sound>> letter_sound)
+void azoya::Dialog_box::Init(const sf::Font & font, sf::Color background_color, sf::Color border_color, bool is_name_enabled, std::optional<std::reference_wrapper<sf::Sound>> letter_sound)
 {
     this->font = &font;
 
@@ -19,7 +19,6 @@ void azoya::Dialog_box::Init(const sf::String & name, const sf::Font & font, sf:
     current_animation_text.setFillColor( sf::Color::Black );
     current_animation_text.setPosition( (box.getPosition() + sf::Vector2f{5, 5}) );
 
-    this->name.setString(name);
     this->name.setCharacterSize(50);
     this->name.setFillColor( sf::Color::Black );
     this->name.setFont(font);

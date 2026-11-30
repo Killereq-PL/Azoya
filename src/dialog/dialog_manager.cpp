@@ -47,9 +47,6 @@ void azoya::Dialog_manager::Click(sf::Vector2f mouse_pos)
 
             current_node_id = graf[ current_node_id ].next_node_id + offset;
 
-            std::wclog << "Dialog: " << current_node_id << " -> " << graf[current_node_id].dialog_text_id << '\n';
-            std::wclog << "Mode -> Current: " << Node_mode_to_string(graf[current_node_id].node_mode) << " Next: " << Node_mode_to_string(graf[current_node_id].next_node_mode) << '\n';
-
             switch(graf[current_node_id].node_mode)
             {
                 case Node_mode::NONE:
@@ -66,10 +63,8 @@ void azoya::Dialog_manager::Click(sf::Vector2f mouse_pos)
                     break;
             }
 
-            std::wclog << "IN MOMENT OF CHECK HAVE: " << current_node_id << '\n';
             if(graf[current_node_id].event_id)
             {
-                std::wclog << "EVENT!\n";
                 event_manager->Annouce_event( events_name[*graf[current_node_id].event_id] );
             }
 
@@ -77,7 +72,6 @@ void azoya::Dialog_manager::Click(sf::Vector2f mouse_pos)
             {
                 Change_color_set( color_sets[ graf[current_node_id].color_set_id ] );
 
-                std::clog << "NEW NAME: " << names[ graf[current_node_id].color_set_id ].toAnsiString() << '\n';
                 dialog_box.Set_name( names[ graf[current_node_id].color_set_id ] );
             }
             last_color_set_id = graf[current_node_id].color_set_id;
@@ -94,10 +88,8 @@ void azoya::Dialog_manager::Click(sf::Vector2f mouse_pos)
                 dialog_box.Set_dialog_option( graf[current_node_id].dialog_text_id );
                 sprite.setTextureRect( tex_changer.Get_variant_rect( graf[current_node_id].sprite_variant_id ) );
 
-                std::wclog << "IN MOMENT OF CHECK HAVE: " << current_node_id << '\n';
                 if(graf[current_node_id].event_id)
                 {
-                    std::wclog << "EVENT!\n";
                     event_manager->Annouce_event( events_name[*graf[current_node_id].event_id] );
                 }
             }
@@ -117,11 +109,6 @@ void azoya::Dialog_manager::Click(sf::Vector2f mouse_pos)
         {
             break;
         }
-    }
-    std::wclog << "NOW HAVE: " << current_node_id << "\n";
-    if( graf[current_node_id].event_id )
-    {
-        std::wclog << "HAVE EVENT!\n";
     }
 }
 

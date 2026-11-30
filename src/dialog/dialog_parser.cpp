@@ -76,8 +76,6 @@ azoya::Dialog_manager azoya::Dialog_parser::Parse(std::wstring_view buffor, size
             continue;
         }
 
-        std::wclog << "LINE: " << line << '\n';
-
         if(line_mode == Line_mode::NONE) //If none mode select it
         {
             switch(line[0])
@@ -128,7 +126,6 @@ void azoya::Dialog_parser::Parse_line(std::wstring_view line)
                 std::wcerr << "ERROR::NPC_PARSER::Failed to texture font: " << line << '\n';
             }
 
-            std::clog << "\nTexture size:" << current_manager.texture.getSize().x << ' ' << current_manager.texture.getSize().y << '\n';
             current_manager.sprite.setTexture(current_manager.texture, true);
 
             line_mode = Line_mode::VARIANT_SIZE;
@@ -244,8 +241,9 @@ void azoya::Dialog_parser::Parse_line(std::wstring_view line)
             if(current_manager.color_sets.size() == 1)
             {
                 current_manager.Change_color_set( current_manager.color_sets[0] );
+                current_manager.dialog_box.Init(Get_font(current_manager.color_sets[0].font_id), current_manager.color_sets[0].dialog_bg_color, current_manager.color_sets[0].dialog_border_color );
                 current_manager.dialog_box.Set_name( current_manager.names.front() );
-                current_manager.input_box.Init( Get_font(current_manager.color_sets[0].font_id), current_manager.color_sets[0].dialog_bg_color, current_manager.color_sets[0].dialog_border_color);
+                current_manager.input_box.Init( Get_font(current_manager.color_sets[0].font_id), current_manager.color_sets[0].input_bg_color, current_manager.color_sets[0].input_border_color);
             }
 
             line_mode = Line_mode::NONE;
@@ -343,15 +341,11 @@ void azoya::Dialog_parser::Parse_line(std::wstring_view line)
             auto event_name_end_pos = line.find_first_of(L"$", event_name_start_pos);
             auto event_name = line.substr(event_name_start_pos, event_name_end_pos - event_name_start_pos);
 
-            std::wclog << "EVENT NAME: {" << event_name << "}\n";
-
             auto next_node_id_start_pos = line.find_first_of(L"~", event_name_end_pos) + 1;
             auto next_node_id_end_pos = line.find_first_of(L"~", next_node_id_start_pos);
             auto next_node_id_str = line.substr(next_node_id_start_pos, next_node_id_end_pos - next_node_id_start_pos);
             uint32_t next_node_id{};
             Convert_string_to_number(next_node_id_str, next_node_id, "NEXT NODE EVENT ID");
-
-            std::wclog << "NODE ID: " << next_node_id_str << " " << next_node_id_start_pos << " " << next_node_id_end_pos << '\n';
 
             current_manager.event_bookmarks.insert( {std::wstring{event_name}, next_node_id} );
 
@@ -376,7 +370,6 @@ void azoya::Dialog_parser::Parse_line(std::wstring_view line)
             auto id_end_pos = line.find_first_of(':', id_start_pos);
 
             auto id = line.substr(id_start_pos, id_end_pos - id_start_pos);
-            std::wclog << "Input ID: " << id << '\n';
 
             Convert_string_to_number(id, current_id, "Dialog id");
 
@@ -433,8 +426,6 @@ void azoya::Dialog_parser::Parse_line(std::wstring_view line)
             auto event_name_end_pos = line.find_last_not_of(L" ");
             auto event_name = line.substr(event_name_start_pos, event_name_end_pos - event_id_start_pos);
 
-            std::wclog << "EVENT DECLARATION: {" << event_name << "}\n";
-
             current_manager.events_name.insert( {event_id, std::wstring{event_name}} );
 
             line_mode = Line_mode::NONE;
@@ -464,8 +455,6 @@ sf::Color azoya::Dialog_parser::Parse_color(std::wstring_view line)
     auto blue_str = line.substr(blue_start_pos, blue_end_pos - blue_start_pos);
 
     Convert_string_to_number(blue_str, result.b, "Blue");
-
-    std::clog << "COLOR: " << static_cast<uint32_t>(result.r) << " " << static_cast<uint32_t>(result.g) << " " << static_cast<uint32_t>(result.b) << '\n';
 
     return result;
 }

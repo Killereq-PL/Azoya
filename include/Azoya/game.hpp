@@ -67,9 +67,16 @@ private:
     Npc mother_npc{};
     Npc super_fan_npc{};
     Npc sus_npc{};
-    Npc superstar_npc{};
+    Npc karen_npc{};
     Npc tourist_npc{};
     Npc elder_npc{};
+
+    Suitcase * current_active_suitcase{};
+
+    Suitcase cowboy_suitcase{};
+    Suitcase super_fan_suitcase{};
+    Suitcase karen_suitcase{};
+    Suitcase sus_suitcase{};
 
     sf::Texture button_texture{};
     sf::Sprite button_sprite{ button_texture };
@@ -85,8 +92,6 @@ private:
 
     sf::Texture suitcase_icons_textures{};
     sf::Sprite suitcase_sprite{suitcase_icons_textures};
-
-    Suitcase suitcase{};
 
     sf::Texture npc_world_texture{};
 

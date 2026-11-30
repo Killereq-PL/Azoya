@@ -53,12 +53,12 @@ void azoya::Game::Setup()
 
     active_npcs[0] = &cowboy_npc;
     active_npcs[1] = &mother_npc;
-    active_npcs[2] = &elder_npc;
+    //active_npcs[2] = &elder_npc;
     // active_npcs[3] = &super_fan_npc;
 
     cowboy_npc.world_sprite.setPosition({475, 400});
     mother_npc.world_sprite.setPosition({850, 400});
-    elder_npc.world_sprite.setPosition({1200, 400});
+    elder_npc.world_sprite.setPosition({475, 400});
     // superstar_npc.world_sprite.setPosition({800, 400});
     // super_fan_npc.world_sprite.setPosition({1050, 400});
 
@@ -135,19 +135,40 @@ void azoya::Game::Setup()
     suitcase_sprite.setScale( {0.2, 0.2} );
     suitcase_sprite.setPosition( {20, 800} );
 
-    suitcase.Init("../../../data/cowboy.scconf");
+    cowboy_suitcase.Init("../../../data/cowboy.scconf");
+    karen_suitcase.Init("../../../data/karyna.scconf");
 
-    if(!suitcase.suitcase_texture.loadFromFile("../../../img/cowboy_suitcase.png"))
+    if(!cowboy_suitcase.suitcase_texture.loadFromFile("../../../img/cowboy_suitcase.png"))
     {
         std::cerr << "ERROR::GAME::Failed to load cowboy suitcase texture.\n";
     }
 
-    suitcase.suitcase_sprite.setTexture(suitcase.suitcase_texture, true);
-    suitcase.suitcase_sprite.setPosition( {300, -10} );
-    suitcase.dialog_manager->dialog_box.Set_text_speed( Dialog_box::Text_speed::FAST );
-    suitcase.dialog_manager->dialog_box.Set_size( {1680, 240} );
-    suitcase.dialog_manager->dialog_box.Set_position( {120, 750} );
-    suitcase.dialog_manager->sprite.setPosition( {600, 200} );
+    if(!karen_suitcase.suitcase_texture.loadFromFile("../../../img/karyna_suitcase.png"))
+    {
+        std::cerr << "ERROR::GAME::Failed to load karen suitcase texture.\n";
+    }
+
+    cowboy_suitcase.dialog_manager->sprite.setTexture( cowboy_suitcase.dialog_manager->texture, true );
+    cowboy_suitcase.dialog_manager->sprite.setTextureRect( cowboy_suitcase.dialog_manager->tex_changer.Get_variant_rect( 0 ) );
+
+    karen_suitcase.dialog_manager->sprite.setTexture( karen_suitcase.dialog_manager->texture, true );
+    karen_suitcase.dialog_manager->sprite.setTextureRect( karen_suitcase.dialog_manager->tex_changer.Get_variant_rect( 0 ) );
+
+    cowboy_suitcase.suitcase_sprite.setTexture(cowboy_suitcase.suitcase_texture, true);
+    cowboy_suitcase.suitcase_sprite.setPosition( {300, -10} );
+    cowboy_suitcase.dialog_manager->dialog_box.Set_text_speed( Dialog_box::Text_speed::FAST );
+    cowboy_suitcase.dialog_manager->dialog_box.Set_size( {1680, 240} );
+    cowboy_suitcase.dialog_manager->dialog_box.Set_position( {120, 750} );
+    cowboy_suitcase.dialog_manager->sprite.setPosition( {600, 200} );
+
+    karen_suitcase.suitcase_sprite.setTexture(karen_suitcase.suitcase_texture, true);
+    karen_suitcase.suitcase_sprite.setPosition( {300, -10} );
+    karen_suitcase.dialog_manager->dialog_box.Set_text_speed( Dialog_box::Text_speed::FAST );
+    karen_suitcase.dialog_manager->dialog_box.Set_size( {1680, 240} );
+    karen_suitcase.dialog_manager->dialog_box.Set_position( {120, 750} );
+    karen_suitcase.dialog_manager->sprite.setPosition( {600, 200} );
+
+    current_active_suitcase = &cowboy_suitcase;
 }
 
 void azoya::Game::Start()
@@ -170,7 +191,13 @@ void azoya::Game::Annouce_event(std::wstring_view event_name)
         }
     }
 
-    suitcase.dialog_manager->React_to_dialog_event(event_name);
+    current_active_suitcase->dialog_manager->React_to_dialog_event(event_name);
+
+    if(event_name == L"W1 return")
+    {
+        active_npcs[0] = &elder_npc;
+        current_active_suitcase = &karen_suitcase;
+    }
 }
 
 void azoya::Game::Update()
@@ -302,8 +329,8 @@ void azoya::Game::Update_game()
         }
         case Game_state::SUITCASE:
         {
-            suitcase.dialog_manager->Update(mouse_pos);
-            switch(suitcase.dialog_manager->Get_mode())
+            current_active_suitcase->dialog_manager->Update(mouse_pos);
+            switch(current_active_suitcase->dialog_manager->Get_mode())
             {
                 case Node_mode::NONE:
                     game_state = Game_state::NONE;
@@ -350,7 +377,7 @@ void azoya::Game::React_to_event_game(const sf::Event & event)
                     if(suitcase_sprite.getGlobalBounds().contains(mouse_pos))
                     {
                         game_state = Game_state::SUITCASE;
-                        suitcase.dialog_manager->Click(mouse_pos);
+                        current_active_suitcase->dialog_manager->Click(mouse_pos);
                     }
                 }
             }
@@ -376,7 +403,7 @@ void azoya::Game::React_to_event_game(const sf::Event & event)
             {
                 if(button_pressed->button == sf::Mouse::Button::Left)
                 {
-                    suitcase.dialog_manager->Click( mouse_pos );
+                    current_active_suitcase->dialog_manager->Click( mouse_pos );
                 }
             }
             break;
@@ -429,21 +456,24 @@ void azoya::Game::Render_game()
         }
         case Game_state::SUITCASE:
         {
-            window.draw( suitcase.suitcase_sprite );
-            window.draw( suitcase.dialog_manager->sprite );
-
-            switch(suitcase.dialog_manager->Get_mode())
+            if(current_active_suitcase)
             {
-                case Node_mode::NONE:
-                    break;
-                case Node_mode::DIALOG:
-                    window.draw( suitcase.dialog_manager->dialog_box );
-                    break;
-                case Node_mode::INPUT:
-                    window.draw( suitcase.dialog_manager->input_box );
-                    break;
-                case Node_mode::FUNCTION:
-                    break;
+                window.draw( current_active_suitcase->suitcase_sprite );
+                window.draw( current_active_suitcase->dialog_manager->sprite );
+
+                switch(current_active_suitcase->dialog_manager->Get_mode())
+                {
+                    case Node_mode::NONE:
+                        break;
+                    case Node_mode::DIALOG:
+                        window.draw( current_active_suitcase->dialog_manager->dialog_box );
+                        break;
+                    case Node_mode::INPUT:
+                        window.draw( current_active_suitcase->dialog_manager->input_box );
+                        break;
+                    case Node_mode::FUNCTION:
+                        break;
+                }
             }
 
             break;
