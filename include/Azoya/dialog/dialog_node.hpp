@@ -18,6 +18,7 @@ struct Dialog_node
 {
     uint32_t dialog_text_id{};
     uint32_t sprite_variant_id{};
+    uint32_t color_set_id{};
     Node_mode node_mode{};
 
     Node_mode next_node_mode{};

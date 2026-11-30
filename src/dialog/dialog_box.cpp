@@ -12,7 +12,7 @@ void azoya::Dialog_box::Init(const sf::String & name, const sf::Font & font, sf:
     box.setOutlineColor(border_color);
 
     box.setSize({1000, 400});
-    box.setPosition({100, 500});
+    box.setPosition({100, 270});
 
     current_animation_text.setFont(font);
     current_animation_text.setCharacterSize(35);
@@ -108,6 +108,8 @@ void azoya::Dialog_box::Set_dialog_option(uint32_t id)
 void azoya::Dialog_box::Set_name(const sf::String & name)
 {
     this->name.setString( name );
+
+    is_name_enabled = !(name == L"");
 
     sf::Vector2f name_size = this->name.getLocalBounds().size;
     name_box.setSize( name_size + sf::Vector2f{40, 20} );

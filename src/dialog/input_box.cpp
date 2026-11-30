@@ -10,7 +10,7 @@ void azoya::Input_box::Init(const sf::Font & font, sf::Color background_color, s
 
     main_box.setOutlineThickness( 8 );
     main_box.setSize( {1680, 240} );
-    main_box.setPosition( {120, 832} );
+    main_box.setPosition( {120, 760} );
 
     sf::Vector2f box_size = {main_box.getSize().x, main_box.getSize().y / 2};
 

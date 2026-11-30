@@ -10,7 +10,13 @@ void azoya::Game::Setup()
 {
     Dialog_manager::event_manager = this;
 
-    window.create(sf::VideoMode{ {1910, 1080} }, "Azoya", sf::Style::Default);
+    auto modes = sf::VideoMode::getFullscreenModes();
+    for(auto mode : modes)
+    {
+        std::clog << "Mode: " << mode.size.x << " " << mode.size.y << '\n';
+    }
+
+    window.create(sf::VideoMode{ {1920, 1080} }, "Azoya", sf::Style::Default, sf::State::Fullscreen);
 
     if(!Npc::world_texture.loadFromFile("../../../img/world_sprites.png"))
     {
@@ -34,17 +40,17 @@ void azoya::Game::Setup()
     }
 
     cowboy_npc = Npc::parser.Parse_npc_config_file("../../../data/cowboy.pgconf");
-    //mother_npc = Npc::parser.Parse_npc_config_file("../../../data/mother.pgconf");
+    mother_npc = Npc::parser.Parse_npc_config_file("../../../data/wpreg.pgconf");
     //superstar_npc = Npc::parser.Parse_npc_config_file("../../../data/superstar.pgconf");
     //super_fan_npc = Npc::parser.Parse_npc_config_file("../../../data/super_fan.pgconf");
 
     active_npcs[0] = &cowboy_npc;
-    // active_npcs[1] = &mother_npc;
+    active_npcs[1] = &mother_npc;
     // active_npcs[2] = &superstar_npc;
     // active_npcs[3] = &super_fan_npc;
 
-    cowboy_npc.world_sprite.setPosition({475, 250});
-    // mother_npc.world_sprite.setPosition({550, 400});
+    cowboy_npc.world_sprite.setPosition({475, 400});
+    mother_npc.world_sprite.setPosition({850, 400});
     // superstar_npc.world_sprite.setPosition({800, 400});
     // super_fan_npc.world_sprite.setPosition({1050, 400});
 
@@ -61,7 +67,7 @@ void azoya::Game::Setup()
     }
 
     start_button_sprite.setTexture(start_button_texture, true);
-    start_button_sprite.setPosition( {560, 700} );
+    start_button_sprite.setPosition( {560, 600} );
 
     if(!background_texture.loadFromFile("../../../img/background.png"))
     {
@@ -71,21 +77,22 @@ void azoya::Game::Setup()
     background_sprite.setTexture(background_texture, true);
 
     //Cowboy setup
-    cowboy_npc.dialog_manager->sprite.setPosition({750, 00});
+    cowboy_npc.dialog_manager->sprite.setPosition({750, 0});
 
     cowboy_npc.dialog_manager->dialog_box.Set_size( {1680, 240} );
-    cowboy_npc.dialog_manager->dialog_box.Set_position( {120, 832} );
+    cowboy_npc.dialog_manager->dialog_box.Set_position( {120, 750} );
 
     cowboy_npc.dialog_manager->dialog_box.Set_text_speed( Dialog_box::Text_speed::FAST );
-/*
+
     //Mother setup
-    mother_npc.dialog_manager->sprite.setPosition({900, 500});
+    mother_npc.dialog_manager->sprite.setPosition({900, 0});
 
     mother_npc.dialog_manager->dialog_box.Set_size( {1680, 240} );
-    mother_npc.dialog_manager->dialog_box.Set_position( {120, 832} );
+    mother_npc.dialog_manager->dialog_box.Set_position( {120, 750} );
 
     mother_npc.dialog_manager->dialog_box.Set_text_speed( Dialog_box::Text_speed::FAST );
 
+    /*
     //Superstar setup
     superstar_npc.dialog_manager->sprite.setPosition({900, 500});
 
@@ -110,7 +117,7 @@ void azoya::Game::Setup()
 
     suitcase_sprite.setTexture(suitcase_icons_textures, true);
     suitcase_sprite.setScale( {0.2, 0.2} );
-    suitcase_sprite.setPosition( {20, 880} );
+    suitcase_sprite.setPosition( {20, 800} );
 
     suitcase.Init("../../../data/cowboy.scconf");
 
@@ -123,7 +130,7 @@ void azoya::Game::Setup()
     suitcase.suitcase_sprite.setPosition( {300, -10} );
     suitcase.dialog_manager->dialog_box.Set_text_speed( Dialog_box::Text_speed::FAST );
     suitcase.dialog_manager->dialog_box.Set_size( {1680, 240} );
-    suitcase.dialog_manager->dialog_box.Set_position( {120, 832} );
+    suitcase.dialog_manager->dialog_box.Set_position( {120, 750} );
     suitcase.dialog_manager->sprite.setPosition( {600, 200} );
 }
 

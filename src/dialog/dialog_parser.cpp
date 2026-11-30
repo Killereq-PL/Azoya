@@ -3,7 +3,9 @@
 azoya::Dialog_manager azoya::Dialog_parser::Parse(std::wstring_view buffor, size_t & pos)
 {
     current_manager = Dialog_manager{};
-    line_mode = Line_mode::NAME_DECLARATION;
+    line_mode = Line_mode::FONT_PATH;
+    name = L"";
+    is_name = false;
 
     current_manager.graf.clear();
     current_manager.graf.push_back({});
@@ -29,8 +31,8 @@ azoya::Dialog_manager azoya::Dialog_parser::Parse(std::wstring_view buffor, size
         {
             switch(line[0])
             {
-                case '{':
-                    line_mode = Line_mode::NAME_DECLARATION;
+                case '^':
+                    line_mode = Line_mode::DIALOG_COLOR_SET_DECLARATION;
                     break;
                 case '[':
                     line_mode = Line_mode::DIALOG_DECLARATION;
@@ -46,6 +48,9 @@ azoya::Dialog_manager azoya::Dialog_parser::Parse(std::wstring_view buffor, size
                     break;
                 case '&':
                     line_mode = Line_mode::EVENT_DECLARATION;
+                    break;
+                case '%':
+                    line_mode = Line_mode::SET_CHANGE;
                     break;
             }
         }
@@ -63,18 +68,6 @@ void azoya::Dialog_parser::Parse_line(std::wstring_view line)
     {
         case Line_mode::NONE:
         {
-            break;
-        }
-        case Line_mode::NAME_DECLARATION:
-        {
-            auto name_start_pos = line.find('{') + 1;
-            auto name_end_pos = line.find('}');
-
-            name = line.substr(name_start_pos, name_end_pos - name_start_pos);
-
-            is_name = !(name == L"");
-
-            line_mode = Line_mode::FONT_PATH;
             break;
         }
         case Line_mode::FONT_PATH:
@@ -125,6 +118,28 @@ void azoya::Dialog_parser::Parse_line(std::wstring_view line)
             current_manager.tex_changer.Init(current_manager.texture, variant_size);
             current_manager.sprite.setTextureRect(current_manager.tex_changer.Get_variant_rect( 0 ));
 
+            line_mode = Line_mode::NONE;
+            break;
+        }
+        case Line_mode::DIALOG_COLOR_SET_DECLARATION:
+        {
+            std::clog << "New color set!\n";
+
+            line_mode = Line_mode::NAME_DECLARATION;
+            break;
+        }
+        case Line_mode::NAME_DECLARATION:
+        {
+            auto name_start_pos = line.find('{') + 1;
+            auto name_end_pos = line.find('}');
+
+            name = line.substr(name_start_pos, name_end_pos - name_start_pos);
+
+            is_name = !(name == L"");
+
+            current_manager.names.push_back( name );
+            current_manager.dialog_box.Set_name( current_manager.names.front() );
+
             line_mode = Line_mode::DIALOG_BOX_BACKGROUND_COLOR;
             break;
         }
@@ -132,6 +147,8 @@ void azoya::Dialog_parser::Parse_line(std::wstring_view line)
         {
             dialog_bg_color = Parse_color(line);
             current_manager.dialog_box.Set_background_color( dialog_bg_color );
+
+            currently_parsed_set.dialog_bg_color = dialog_bg_color;
 
             line_mode = Line_mode::DIALOG_BOX_BORDER_COLOR;
             break;
@@ -141,6 +158,8 @@ void azoya::Dialog_parser::Parse_line(std::wstring_view line)
             dialog_bor_color = Parse_color(line);
             current_manager.dialog_box.Set_outline_color( dialog_bor_color );
 
+            currently_parsed_set.dialog_border_color = dialog_bor_color;
+
             line_mode = Line_mode::DIALOG_BOX_TEXT_COLOR;
             break;
         }
@@ -148,6 +167,8 @@ void azoya::Dialog_parser::Parse_line(std::wstring_view line)
         {
             dialog_text_color = Parse_color(line);
             current_manager.dialog_box.Set_text_color( dialog_text_color );
+
+            currently_parsed_set.dialog_text_color = dialog_text_color;
 
             line_mode = Line_mode::INPUT_BOX_BACKGROUND_COLOR;
             break;
@@ -157,6 +178,8 @@ void azoya::Dialog_parser::Parse_line(std::wstring_view line)
             input_bg_color = Parse_color(line);
             current_manager.input_box.Set_background_color( input_bg_color );
 
+            currently_parsed_set.input_bg_color = input_bg_color;
+
             line_mode = Line_mode::INPUT_BOX_BORDER_COLOR;
             break;
         }
@@ -165,13 +188,33 @@ void azoya::Dialog_parser::Parse_line(std::wstring_view line)
             input_bor_color = Parse_color(line);
             current_manager.input_box.Set_outline_color( input_bor_color );
 
+            currently_parsed_set.input_border_color = input_bor_color;
+
             line_mode = Line_mode::INPUT_BOX_TEXT_COLOR;
             break;
         }
         case Line_mode::INPUT_BOX_TEXT_COLOR:
         {
-            input_bg_color = Parse_color(line);
-            current_manager.input_box.Set_text_color( input_bg_color );
+            input_text_color = Parse_color(line);
+            current_manager.input_box.Set_text_color( input_text_color );
+
+            currently_parsed_set.input_text_color = input_text_color;
+
+            current_manager.color_sets.push_back( currently_parsed_set );
+
+            line_mode = Line_mode::NONE;
+            break;
+        }
+        case Line_mode::SET_CHANGE:
+        {
+            auto start_color_set_id_pos = line.find_first_of(L"%") + 1;
+            auto end_color_set_id_pos = line.find_first_of(L"%", start_color_set_id_pos);
+
+            auto color_set_id_str = line.substr(start_color_set_id_pos, end_color_set_id_pos - start_color_set_id_pos);
+            uint32_t color_set_id{};
+
+            Convert_string_to_number(color_set_id_str, color_set_id, "Color set id");
+            current_set_id = color_set_id;
 
             line_mode = Line_mode::NONE;
             break;
@@ -180,6 +223,7 @@ void azoya::Dialog_parser::Parse_line(std::wstring_view line)
         {
             Dialog_node new_node{};
             new_node.node_mode = Node_mode::DIALOG;
+            new_node.color_set_id = current_set_id;
 
             auto id_start_pos = line.find('[') + 1;
             auto id_end_pos = line.find_first_of(':');
@@ -287,6 +331,7 @@ void azoya::Dialog_parser::Parse_line(std::wstring_view line)
             Dialog_node new_node{};
             new_node.node_mode = Node_mode::INPUT;
             new_node.next_node_mode = Node_mode::DIALOG;
+            new_node.color_set_id = current_set_id;
 
             auto id_start_pos = line.find_first_of('?') + 1;
             auto id_end_pos = line.find_first_of(':', id_start_pos);

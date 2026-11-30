@@ -73,6 +73,15 @@ void azoya::Dialog_manager::Click(sf::Vector2f mouse_pos)
                 event_manager->Annouce_event( events_name[*graf[current_node_id].event_id] );
             }
 
+            if(graf[current_node_id].color_set_id != last_color_set_id)
+            {
+                Change_color_set( color_sets[ graf[current_node_id].color_set_id ] );
+
+                std::clog << "NEW NAME: " << names[ graf[current_node_id].color_set_id ].toAnsiString() << '\n';
+                dialog_box.Set_name( names[ graf[current_node_id].color_set_id ] );
+            }
+            last_color_set_id = graf[current_node_id].color_set_id;
+
             break;
         }
         case Node_mode::INPUT:
@@ -92,6 +101,13 @@ void azoya::Dialog_manager::Click(sf::Vector2f mouse_pos)
                     event_manager->Annouce_event( events_name[*graf[current_node_id].event_id] );
                 }
             }
+
+            if(graf[current_node_id].color_set_id != last_color_set_id)
+            {
+                Change_color_set( color_sets[ graf[current_node_id].color_set_id ] );
+                dialog_box.Set_name( names[ graf[current_node_id].color_set_id ] );
+            }
+            last_color_set_id = graf[current_node_id].color_set_id;
 
             break;
         }
@@ -120,6 +136,12 @@ void azoya::Dialog_manager::React_to_dialog_event(std::wstring_view event_name)
         dialog_box.Set_dialog_option( graf[current_node_id].dialog_text_id );
         sprite.setTextureRect( tex_changer.Get_variant_rect( graf[current_node_id].sprite_variant_id ) );
     }
+}
+
+void azoya::Dialog_manager::Change_color_set(Dialog_color_set & color_set)
+{
+    dialog_box.Set_color_set( color_set );
+    input_box.Set_color_set( color_set );
 }
 
 std::wstring_view azoya::Dialog_manager::Node_mode_to_string(Node_mode mode)

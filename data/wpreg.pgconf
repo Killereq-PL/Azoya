@@ -1,0 +1,30 @@
+0 0 340 750
+
+../../../fonts/kowboj.ttf
+
+#0-Hello 1-Sad 2-Yupii 
+../../../img/anonim.png
+#Texture variant size
+600 850
+
+^0^
+{Matka w ciąży}
+#Dialog background color
+0 0 255
+#Dialog border color
+100 100 255
+#Dialog text color
+0 0 0
+#Input background color
+255 0 0
+#Input border color
+255 100 100
+#Input text color
+0 0 0
+
+%0%
+[1: 0] Nie mogę uwierzyć, że walizki się pomieszały! ~2~
+[2: 1] Spóźnię się do szpitala na USG! ~3~
+[3: 0] ~4~
+[4: 2] Co się może dziać z tymi walizkami... ~3~
+

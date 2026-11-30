@@ -6,6 +6,7 @@
 #include <Azoya/dialog/input_box.hpp>
 #include <Azoya/dialog/dialog_node.hpp>
 #include <Azoya/texture_changer.hpp>
+#include <Azoya/dialog/dialog_color_set.hpp>
 #include <SFML/Graphics.hpp>
 #include <string_view>
 #include <iostream>
@@ -36,6 +37,9 @@ private:
     std::vector<std::wstring_view> tmp_input_texts{};
     std::vector<uint32_t> tmp_input_results{};
 
+    Dialog_color_set currently_parsed_set{};
+    uint32_t current_set_id{};
+
     sf::Color dialog_bg_color{};
     sf::Color dialog_bor_color{};
     sf::Color dialog_text_color{};
@@ -47,16 +51,18 @@ private:
     enum class Line_mode
     {
         NONE,
-        NAME_DECLARATION,
         FONT_PATH,
         DIALOG_TEXTURE_PATH,
         VARIANT_SIZE,
+        NAME_DECLARATION,
+        DIALOG_COLOR_SET_DECLARATION,
         DIALOG_BOX_BACKGROUND_COLOR,
         DIALOG_BOX_BORDER_COLOR,
         DIALOG_BOX_TEXT_COLOR,
         INPUT_BOX_BACKGROUND_COLOR,
         INPUT_BOX_BORDER_COLOR,
         INPUT_BOX_TEXT_COLOR,
+        SET_CHANGE,
         DIALOG_DECLARATION,
         EVENT_BOOKMARK,
         END_OF_DIALOGS,

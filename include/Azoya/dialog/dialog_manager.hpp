@@ -5,6 +5,7 @@
 #include <Azoya/dialog/dialog_box.hpp>
 #include <Azoya/dialog/input_box.hpp>
 #include <Azoya/dialog/dialog_node.hpp>
+#include <Azoya/dialog/dialog_color_set.hpp>
 #include <Azoya/texture_changer.hpp>
 #include <vector>
 #include <unordered_map>
@@ -35,6 +36,8 @@ public:
 private:
     Dialog_manager() = default;
 
+    void Change_color_set(Dialog_color_set & color_set);
+
     std::wstring_view Node_mode_to_string(Node_mode mode);
 
     std::vector <Dialog_node> graf{};
@@ -43,8 +46,13 @@ private:
     uint32_t input_offset{};
     uint32_t event_offset{};
 
+    uint32_t last_color_set_id{};
+
     std::unordered_map<uint32_t, std::wstring> events_name{};
     std::unordered_map<std::wstring, uint> event_bookmarks{};
+
+    std::vector<Dialog_color_set> color_sets{};
+    std::vector<sf::String> names{};
 
     Texture_changer tex_changer{};
 
