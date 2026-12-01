@@ -1,0 +1,27 @@
+1700 0 340 750
+
+#0-Hello 1-Mówi 2-Laptop 
+../../../img/fan.png
+#Texture variant size
+600 850
+
+^0: 0^
+{Fan}
+#Dialog background color
+0 0 255
+#Dialog border color
+100 100 255
+#Dialog text color
+0 0 0
+#Input background color
+255 0 0
+#Input border color
+255 100 100
+#Input text color
+0 0 0
+
+%0%
+[1: 1] Test1 ~2~
+[2: 2] Test2 ~3~
+[3: 3] Test3 ~4~
+[4: 4] Test4 ~0~

@@ -1,0 +1,26 @@
+1360 0 340 750
+
+#0-Hello 1-Mówi 2-Laptop 
+../../../img/help.png
+#Texture variant size
+600 850
+
+^0: 0^
+{Pracownik lotniska}
+#Dialog background color
+0 0 255
+#Dialog border color
+100 100 255
+#Dialog text color
+0 0 0
+#Input background color
+255 0 0
+#Input border color
+255 100 100
+#Input text color
+0 0 0
+
+%0%
+[1: 1] Test1 ~2~
+[2: 2] Test2 ~0~
+

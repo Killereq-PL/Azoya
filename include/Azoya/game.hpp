@@ -70,6 +70,9 @@ private:
     Npc karen_npc{};
     Npc tourist_npc{};
     Npc elder_npc{};
+    Npc programer_npc{};
+
+    Npc help_npc{};
 
     Suitcase * current_active_suitcase{};
 

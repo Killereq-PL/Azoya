@@ -1,0 +1,59 @@
+2380 0 340 750
+
+#0-Hello 1-Mówi 2-Laptop 
+../../../img/Programista.png
+#Texture variant size
+600 850
+
+^0: 0^
+{Programista}
+#Dialog background color
+0 0 255
+#Dialog border color
+100 100 255
+#Dialog text color
+0 0 0
+#Input background color
+255 0 0
+#Input border color
+255 100 100
+#Input text color
+0 0 0
+
+^1: 0^
+{}
+#Dialog background color
+0 0 255
+#Dialog border color
+100 100 255
+#Dialog text color
+0 0 0
+#Input background color
+255 0 0
+#Input border color
+255 100 100
+#Input text color
+0 0 0
+
+%0%
+[1: 1] Arch linux to najlepsze dystro! ~2~
+[2: 2] Hmm? ~3~
+[3: 2] Nie wiesz co to linux? ~4~
+[4: 3] Linux to najlepszy system operacyjny. W przeciwieństwie do windowsa jest open source i szanuje twoją prywatność. ~5~
+[5: 3] Poza tym jest o wiele lżejszy i zużywa mniej ramu. ~6~
+[6: 1] A najlepszym dystro jest Arch linux! ~7~
+[7: 2] Hmm? ~8~
+[8: 2] Nie wiesz co to dystro? ~9~
+[9: 3] Już tłumaczę... ~10~
+%1%
+[10: 3] Odchodzisz powoli podczas gdy on kontynuuje swój wykład. ~11~
+
+%0%
+[11: 0] ~12~
+[12: 1] Hej! Mówiłem ci już że używam arch linux? ~13~
+%1%
+[13: 1] Odchodzisz zanim zdąży się rozkręcić. ~11~
+
+
+
+

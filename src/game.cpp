@@ -37,11 +37,13 @@ void azoya::Game::Setup()
 
     cowboy_npc = Npc::parser.Parse_npc_config_file("../../../data/cowboy.pgconf");
     mother_npc = Npc::parser.Parse_npc_config_file("../../../data/wpreg.pgconf");
-    //superstar_npc = Npc::parser.Parse_npc_config_file("../../../data/superstar.pgconf");
-    //super_fan_npc = Npc::parser.Parse_npc_config_file("../../../data/super_fan.pgconf");
     elder_npc = Npc::parser.Parse_npc_config_file("../../../data/stary.pgconf");
     karen_npc = Npc::parser.Parse_npc_config_file("../../../data/karyna.pgconf");
     tourist_npc = Npc::parser.Parse_npc_config_file("../../../data/turist.pgconf");
+    programer_npc = Npc::parser.Parse_npc_config_file("../../../data/programer.pgconf");
+    super_fan_npc = Npc::parser.Parse_npc_config_file("../../../data/fan.pgconf");
+
+    help_npc = Npc::parser.Parse_npc_config_file("../../../data/help.pgconf");
 
     cowboy_npc.dialog_manager->sprite.setTexture(cowboy_npc.dialog_manager->texture, true);
     cowboy_npc.dialog_manager->sprite.setTextureRect(cowboy_npc.dialog_manager->tex_changer.Get_variant_rect(0));
@@ -58,19 +60,29 @@ void azoya::Game::Setup()
     tourist_npc.dialog_manager->sprite.setTexture(tourist_npc.dialog_manager->texture, true);
     tourist_npc.dialog_manager->sprite.setTextureRect(tourist_npc.dialog_manager->tex_changer.Get_variant_rect(0));
 
+    programer_npc.dialog_manager->sprite.setTexture(programer_npc.dialog_manager->texture, true);
+    programer_npc.dialog_manager->sprite.setTextureRect(programer_npc.dialog_manager->tex_changer.Get_variant_rect(0));
+
+    super_fan_npc.dialog_manager->sprite.setTexture(super_fan_npc.dialog_manager->texture, true);
+    super_fan_npc.dialog_manager->sprite.setTextureRect(super_fan_npc.dialog_manager->tex_changer.Get_variant_rect(0));
+
+    help_npc.dialog_manager->sprite.setTexture(help_npc.dialog_manager->texture, true);
+    help_npc.dialog_manager->sprite.setTextureRect(help_npc.dialog_manager->tex_changer.Get_variant_rect(0));
 
     active_npcs[0] = &cowboy_npc;
     active_npcs[1] = &mother_npc;
     active_npcs[2] = &karen_npc;
-    active_npcs[3] = &tourist_npc;
+    active_npcs[3] = &super_fan_npc;
 
-    cowboy_npc.world_sprite.setPosition({425, 350});
-    mother_npc.world_sprite.setPosition({760, 350});
-    elder_npc.world_sprite.setPosition({475, 350});
-    // superstar_npc.world_sprite.setPosition({800, 400});
-    // super_fan_npc.world_sprite.setPosition({1050, 400});
-    karen_npc.world_sprite.setPosition({1050, 350});
-    tourist_npc.world_sprite.setPosition({1350, 350});
+    cowboy_npc.world_sprite.setPosition({375, 325});
+    mother_npc.world_sprite.setPosition({710, 325});
+    elder_npc.world_sprite.setPosition({425, 325});
+    super_fan_npc.world_sprite.setPosition({1300, 325});
+    karen_npc.world_sprite.setPosition({1000, 325});
+    tourist_npc.world_sprite.setPosition({1300, 325});
+    programer_npc.world_sprite.setPosition({1300, 325});
+
+    help_npc.world_sprite.setPosition({1600, 200});
 
     if(!main_menu_bg_texture.loadFromFile("../../../img/main_menu.png"))
     {
@@ -94,6 +106,7 @@ void azoya::Game::Setup()
 
     background_sprite.setTexture(background_texture, true);
 
+
     //Cowboy setup
     cowboy_npc.dialog_manager->sprite.setPosition({750, 0});
 
@@ -101,6 +114,7 @@ void azoya::Game::Setup()
     cowboy_npc.dialog_manager->dialog_box.Set_position( {120, 750} );
 
     cowboy_npc.dialog_manager->dialog_box.Set_text_speed( Dialog_box::Text_speed::FAST );
+
 
     //Mother setup
     mother_npc.dialog_manager->sprite.setPosition({900, 0});
@@ -110,23 +124,6 @@ void azoya::Game::Setup()
 
     mother_npc.dialog_manager->dialog_box.Set_text_speed( Dialog_box::Text_speed::FAST );
 
-    /*
-    //Superstar setup
-    superstar_npc.dialog_manager->sprite.setPosition({900, 500});
-
-    superstar_npc.dialog_manager->dialog_box.Set_size( {1680, 240} );
-    superstar_npc.dialog_manager->dialog_box.Set_position( {120, 832} );
-
-    superstar_npc.dialog_manager->dialog_box.Set_text_speed( Dialog_box::Text_speed::FAST );
-
-    //Super fan setup
-    super_fan_npc.dialog_manager->sprite.setPosition({900, 500});
-
-    super_fan_npc.dialog_manager->dialog_box.Set_size( {1680, 240} );
-    super_fan_npc.dialog_manager->dialog_box.Set_position( {120, 832} );
-
-    super_fan_npc.dialog_manager->dialog_box.Set_text_speed( Dialog_box::Text_speed::FAST );
-*/
 
     //Elder setup
     elder_npc.dialog_manager->sprite.setPosition({600, 0});
@@ -136,6 +133,8 @@ void azoya::Game::Setup()
 
     elder_npc.dialog_manager->dialog_box.Set_text_speed( Dialog_box::Text_speed::SLOW );
 
+
+    //Karen setup
     karen_npc.dialog_manager->sprite.setPosition({900, 0});
 
     karen_npc.dialog_manager->dialog_box.Set_size( {1680, 240} );
@@ -143,12 +142,41 @@ void azoya::Game::Setup()
 
     karen_npc.dialog_manager->dialog_box.Set_text_speed( Dialog_box::Text_speed::FAST );
 
+
+    //Tourist setup
     tourist_npc.dialog_manager->sprite.setPosition({900, 0});
 
     tourist_npc.dialog_manager->dialog_box.Set_size({1680, 240});
     tourist_npc.dialog_manager->dialog_box.Set_position( {120, 750} );
 
     tourist_npc.dialog_manager->dialog_box.Set_text_speed( Dialog_box::Text_speed::FAST );
+
+
+    //Programer Setup
+    programer_npc.dialog_manager->sprite.setPosition({900, 0});
+
+    programer_npc.dialog_manager->dialog_box.Set_size({1680, 240});
+    programer_npc.dialog_manager->dialog_box.Set_position( {120, 750} );
+
+    programer_npc.dialog_manager->dialog_box.Set_text_speed( Dialog_box::Text_speed::FAST );
+
+    //Super fan setup
+    super_fan_npc.dialog_manager->sprite.setPosition({900, 0});
+
+    super_fan_npc.dialog_manager->dialog_box.Set_size({1680, 240});
+    super_fan_npc.dialog_manager->dialog_box.Set_position( {120, 750} );
+
+    super_fan_npc.dialog_manager->dialog_box.Set_text_speed( Dialog_box::Text_speed::FAST );
+
+
+    //Help setup
+    help_npc.dialog_manager->sprite.setPosition({900, 0});
+
+    help_npc.dialog_manager->dialog_box.Set_size({1680, 240});
+    help_npc.dialog_manager->dialog_box.Set_position( {120, 750} );
+
+    help_npc.dialog_manager->dialog_box.Set_text_speed( Dialog_box::Text_speed::FAST );
+
 
     if(!suitcase_icons_textures.loadFromFile("../../../img/suitcase_icons.png"))
     {
@@ -182,14 +210,14 @@ void azoya::Game::Setup()
     karen_suitcase.dialog_manager->sprite.setTextureRect( karen_suitcase.dialog_manager->tex_changer.Get_variant_rect( 0 ) );
 
     cowboy_suitcase.suitcase_sprite.setTexture(cowboy_suitcase.suitcase_texture, true);
-    cowboy_suitcase.suitcase_sprite.setPosition( {300, -10} );
+    cowboy_suitcase.suitcase_sprite.setPosition( {300, -50} );
     cowboy_suitcase.dialog_manager->dialog_box.Set_text_speed( Dialog_box::Text_speed::FAST );
     cowboy_suitcase.dialog_manager->dialog_box.Set_size( {1680, 240} );
     cowboy_suitcase.dialog_manager->dialog_box.Set_position( {120, 750} );
-    cowboy_suitcase.dialog_manager->sprite.setPosition( {600, 200} );
+    cowboy_suitcase.dialog_manager->sprite.setPosition( {600, 100} );
 
     karen_suitcase.suitcase_sprite.setTexture(karen_suitcase.suitcase_texture, true);
-    karen_suitcase.suitcase_sprite.setPosition( {300, -10} );
+    karen_suitcase.suitcase_sprite.setPosition( {300, -50} );
     karen_suitcase.dialog_manager->dialog_box.Set_text_speed( Dialog_box::Text_speed::FAST );
     karen_suitcase.dialog_manager->dialog_box.Set_size( {1680, 240} );
     karen_suitcase.dialog_manager->dialog_box.Set_position( {120, 750} );
@@ -407,6 +435,13 @@ void azoya::Game::React_to_event_game(const sf::Event & event)
                         }
                     }
 
+                    if(help_npc.world_sprite.getGlobalBounds().contains(mouse_pos))
+                    {
+                        game_state = Game_state::DIALOG;
+                        current_talking_npc = &help_npc;
+                        current_talking_npc->dialog_manager->Click(mouse_pos);
+                    }
+
                     if(suitcase_sprite.getGlobalBounds().contains(mouse_pos))
                     {
                         game_state = Game_state::SUITCASE;
@@ -471,6 +506,7 @@ void azoya::Game::Render_game()
                 }
             }
 
+            window.draw( help_npc.world_sprite );
             window.draw( suitcase_sprite );
 
             break;
