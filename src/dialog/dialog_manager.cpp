@@ -70,6 +70,7 @@ void azoya::Dialog_manager::Click(sf::Vector2f mouse_pos)
 
             if(graf[current_node_id].color_set_id != last_color_set_id)
             {
+                std::clog << color_sets.size() << '\n';
                 Change_color_set( color_sets[ graf[current_node_id].color_set_id ] );
 
                 dialog_box.Set_name( names[ graf[current_node_id].color_set_id ] );

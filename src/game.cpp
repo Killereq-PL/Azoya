@@ -41,6 +41,7 @@ void azoya::Game::Setup()
     //super_fan_npc = Npc::parser.Parse_npc_config_file("../../../data/super_fan.pgconf");
     elder_npc = Npc::parser.Parse_npc_config_file("../../../data/stary.pgconf");
     karen_npc = Npc::parser.Parse_npc_config_file("../../../data/karyna.pgconf");
+    tourist_npc = Npc::parser.Parse_npc_config_file("../../../data/turist.pgconf");
 
     cowboy_npc.dialog_manager->sprite.setTexture(cowboy_npc.dialog_manager->texture, true);
     cowboy_npc.dialog_manager->sprite.setTextureRect(cowboy_npc.dialog_manager->tex_changer.Get_variant_rect(0));
@@ -54,17 +55,22 @@ void azoya::Game::Setup()
     karen_npc.dialog_manager->sprite.setTexture(karen_npc.dialog_manager->texture, true);
     karen_npc.dialog_manager->sprite.setTextureRect(karen_npc.dialog_manager->tex_changer.Get_variant_rect(0));
 
+    tourist_npc.dialog_manager->sprite.setTexture(tourist_npc.dialog_manager->texture, true);
+    tourist_npc.dialog_manager->sprite.setTextureRect(tourist_npc.dialog_manager->tex_changer.Get_variant_rect(0));
+
+
     active_npcs[0] = &cowboy_npc;
     active_npcs[1] = &mother_npc;
     active_npcs[2] = &karen_npc;
-    // active_npcs[3] = &super_fan_npc;
+    active_npcs[3] = &tourist_npc;
 
-    cowboy_npc.world_sprite.setPosition({475, 400});
-    mother_npc.world_sprite.setPosition({850, 400});
-    elder_npc.world_sprite.setPosition({475, 400});
+    cowboy_npc.world_sprite.setPosition({425, 350});
+    mother_npc.world_sprite.setPosition({760, 350});
+    elder_npc.world_sprite.setPosition({475, 350});
     // superstar_npc.world_sprite.setPosition({800, 400});
     // super_fan_npc.world_sprite.setPosition({1050, 400});
-    karen_npc.world_sprite.setPosition({1100, 400});
+    karen_npc.world_sprite.setPosition({1050, 350});
+    tourist_npc.world_sprite.setPosition({1350, 350});
 
     if(!main_menu_bg_texture.loadFromFile("../../../img/main_menu.png"))
     {
@@ -136,6 +142,13 @@ void azoya::Game::Setup()
     karen_npc.dialog_manager->dialog_box.Set_position( {120, 750} );
 
     karen_npc.dialog_manager->dialog_box.Set_text_speed( Dialog_box::Text_speed::FAST );
+
+    tourist_npc.dialog_manager->sprite.setPosition({900, 0});
+
+    tourist_npc.dialog_manager->dialog_box.Set_size({1680, 240});
+    tourist_npc.dialog_manager->dialog_box.Set_position( {120, 750} );
+
+    tourist_npc.dialog_manager->dialog_box.Set_text_speed( Dialog_box::Text_speed::FAST );
 
     if(!suitcase_icons_textures.loadFromFile("../../../img/suitcase_icons.png"))
     {
@@ -412,6 +425,16 @@ void azoya::Game::React_to_event_game(const sf::Event & event)
                 if(button_pressed->button == sf::Mouse::Button::Left)
                 {
                     current_talking_npc->dialog_manager->Click( mouse_pos );
+                }
+            }
+            else if(current_talking_npc->dialog_manager->Get_mode() == Node_mode::DIALOG)
+            {
+                if(auto key_pressed = event.getIf<sf::Event::KeyPressed>())
+                {
+                    if(key_pressed->code == sf::Keyboard::Key::Space)
+                    {
+                        current_talking_npc->dialog_manager->Click( mouse_pos );
+                    }
                 }
             }
 

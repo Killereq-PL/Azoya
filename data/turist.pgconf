@@ -1,0 +1,35 @@
+1020 0 340 750
+
+#0-NOTHING 1-CLOATS 2-TELEPHONE 3-DIARY_CLOSE 4-DIARY_OPEN 5-COIN 6-JAT 7-BRAINROT
+../../../img/Turysta.png
+#Texture variant size
+600 850
+
+^0: 0^
+{Amerykański turysta}
+#Dialog background color
+200 30 226
+#Dialog border color
+110 40 120
+#Dialog text color
+0 0 0
+#Input background color
+200 30 226
+#Input border color
+110 40 120
+#Input text color
+0 0 0
+
+%0%
+[1: 4] Guten tag! ~2~
+[2: 3] Co myślisz o moim europejskim? ~3~
+[3: 1] Nie mogę uwierzyć że nareszcie jestem w Europie! ~4~
+[4: 1] Uwielbiam kulturę tego kraju! ~5~
+[5: 1] Ma on niesamowitą historię. ~6~
+[6: 2] Hmmm... ~7~
+[7: 3] Dziwne, że nikt z obsługi nie mówi po europejsku... ~8~
+[8: 4] ~9~
+[9: 4] Nie mogę się doczekać aż zobaczę wieże Eiffla i Big bena! ~8~
+
+
+
