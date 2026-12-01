@@ -92,6 +92,10 @@ private:
 
     sf::Texture suitcase_icons_textures{};
     sf::Sprite suitcase_sprite{suitcase_icons_textures};
+    Texture_changer suticase_icon_tex_changer{};
+    static constexpr uint32_t KAREN_ICON_ID{1};
+    static constexpr uint32_t SUS_ICON_ID{2};
+    static constexpr uint32_t COWBOY_ICON_ID{3};
 
     sf::Texture npc_world_texture{};
 

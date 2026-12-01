@@ -107,10 +107,14 @@ void azoya::Dialog_box::Set_name(const sf::String & name)
 {
     this->name.setString( name );
 
-    is_name_enabled = !(name == L"");
-
     sf::Vector2f name_size = this->name.getLocalBounds().size;
     name_box.setSize( name_size + sf::Vector2f{40, 20} );
+    name_box.setPosition( box.getPosition() - sf::Vector2f{ 0, name_box.getSize().y + 8 } );
+    name_box.setOutlineThickness(8);
+
+    this->name.setPosition( name_box.getPosition() + sf::Vector2f{20, -6} );
+
+    is_name_enabled = !(name == L"");
 }
 
 void azoya::Dialog_box::Set_text_speed(Text_speed speed)

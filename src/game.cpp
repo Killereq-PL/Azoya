@@ -40,7 +40,7 @@ void azoya::Game::Setup()
     //superstar_npc = Npc::parser.Parse_npc_config_file("../../../data/superstar.pgconf");
     //super_fan_npc = Npc::parser.Parse_npc_config_file("../../../data/super_fan.pgconf");
     elder_npc = Npc::parser.Parse_npc_config_file("../../../data/stary.pgconf");
-
+    karen_npc = Npc::parser.Parse_npc_config_file("../../../data/karyna.pgconf");
 
     cowboy_npc.dialog_manager->sprite.setTexture(cowboy_npc.dialog_manager->texture, true);
     cowboy_npc.dialog_manager->sprite.setTextureRect(cowboy_npc.dialog_manager->tex_changer.Get_variant_rect(0));
@@ -51,9 +51,12 @@ void azoya::Game::Setup()
     elder_npc.dialog_manager->sprite.setTexture(elder_npc.dialog_manager->texture, true);
     elder_npc.dialog_manager->sprite.setTextureRect(elder_npc.dialog_manager->tex_changer.Get_variant_rect(0));
 
+    karen_npc.dialog_manager->sprite.setTexture(karen_npc.dialog_manager->texture, true);
+    karen_npc.dialog_manager->sprite.setTextureRect(karen_npc.dialog_manager->tex_changer.Get_variant_rect(0));
+
     active_npcs[0] = &cowboy_npc;
     active_npcs[1] = &mother_npc;
-    //active_npcs[2] = &elder_npc;
+    active_npcs[2] = &karen_npc;
     // active_npcs[3] = &super_fan_npc;
 
     cowboy_npc.world_sprite.setPosition({475, 400});
@@ -61,6 +64,7 @@ void azoya::Game::Setup()
     elder_npc.world_sprite.setPosition({475, 400});
     // superstar_npc.world_sprite.setPosition({800, 400});
     // super_fan_npc.world_sprite.setPosition({1050, 400});
+    karen_npc.world_sprite.setPosition({1100, 400});
 
     if(!main_menu_bg_texture.loadFromFile("../../../img/main_menu.png"))
     {
@@ -126,6 +130,13 @@ void azoya::Game::Setup()
 
     elder_npc.dialog_manager->dialog_box.Set_text_speed( Dialog_box::Text_speed::SLOW );
 
+    karen_npc.dialog_manager->sprite.setPosition({900, 0});
+
+    karen_npc.dialog_manager->dialog_box.Set_size( {1680, 240} );
+    karen_npc.dialog_manager->dialog_box.Set_position( {120, 750} );
+
+    karen_npc.dialog_manager->dialog_box.Set_text_speed( Dialog_box::Text_speed::FAST );
+
     if(!suitcase_icons_textures.loadFromFile("../../../img/suitcase_icons.png"))
     {
          std::cerr << "ERROR::GAME::Failed to load suitcase icons textures.\n";
@@ -134,6 +145,9 @@ void azoya::Game::Setup()
     suitcase_sprite.setTexture(suitcase_icons_textures, true);
     suitcase_sprite.setScale( {0.2, 0.2} );
     suitcase_sprite.setPosition( {20, 800} );
+
+    suticase_icon_tex_changer.Init(suitcase_icons_textures, {1280, 984});
+    suitcase_sprite.setTextureRect( suticase_icon_tex_changer.Get_variant_rect( COWBOY_ICON_ID ) );
 
     cowboy_suitcase.Init("../../../data/cowboy.scconf");
     karen_suitcase.Init("../../../data/karyna.scconf");
@@ -166,7 +180,7 @@ void azoya::Game::Setup()
     karen_suitcase.dialog_manager->dialog_box.Set_text_speed( Dialog_box::Text_speed::FAST );
     karen_suitcase.dialog_manager->dialog_box.Set_size( {1680, 240} );
     karen_suitcase.dialog_manager->dialog_box.Set_position( {120, 750} );
-    karen_suitcase.dialog_manager->sprite.setPosition( {600, 200} );
+    karen_suitcase.dialog_manager->sprite.setPosition( {350, 100} );
 
     current_active_suitcase = &cowboy_suitcase;
 }
@@ -197,6 +211,12 @@ void azoya::Game::Annouce_event(std::wstring_view event_name)
     {
         active_npcs[0] = &elder_npc;
         current_active_suitcase = &karen_suitcase;
+        suitcase_sprite.setTextureRect( suticase_icon_tex_changer.Get_variant_rect( KAREN_ICON_ID ) );
+    }
+    else if(event_name == L"W2 return")
+    {
+        active_npcs[2] = &tourist_npc;
+        current_active_suitcase = &super_fan_suitcase;
     }
 }
 

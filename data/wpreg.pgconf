@@ -1,7 +1,7 @@
-340 0 340 750
+3060 0 340 750
 
 #0-Hello 1-Sad 2-Yupii 
-../../../img/anonim.png
+../../../img/wpreg.png
 #Texture variant size
 600 850
 
@@ -21,8 +21,8 @@
 0 0 0
 
 %0%
-[1: 0] Nie mogę uwierzyć, że walizki się pomieszały! ~2~
+[1: 1] Nie mogę uwierzyć, że walizki się pomieszały! ~2~
 [2: 1] Spóźnię się do szpitala na USG! ~3~
-[3: 0] ~4~
-[4: 2] Co się może dziać z tymi walizkami... ~3~
+[3: 1] ~4~
+[4: 1] Co się może dziać z tymi walizkami... ~3~
 

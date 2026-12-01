@@ -1,7 +1,7 @@
 #0-NOTHING 1-CLOATS 2-TELEPHONE 3-DIARY_CLOSE 4-DIARY_OPEN 5-COIN 6-JAT 7-BRAINROT
-../../../img/cowboy_items.png
+../../../img/karyna_items.png
 #Texture variant size
-550 680
+1024 787
 
 ^0: 0^
 {}
@@ -18,40 +18,214 @@
 #Input text color
 0 0 0
 
+^1: 0^
+{Jakaś pani}
+#Dialog background color
+30 200 226
+#Dialog border color
+40 115 120
+#Dialog text color
+0 0 0
+#Input background color
+200 30 226
+#Input border color
+110 40 120
+#Input text color
+0 0 0
+
+^2: 0^
+{Jakiś człowiek}
+#Dialog background color
+30 200 226
+#Dialog border color
+40 115 120
+#Dialog text color
+0 0 0
+#Input background color
+200 30 226
+#Input border color
+110 40 120
+#Input text color
+0 0 0
+
 [1: 0] Co chcesz zbadać w walizce? ~?1~
 
-#Lasso
-[2: 4] Lasso wygląda na mocno zużyte. ~3~
-[3: 4] Ktoś musiał go intensywnie używać. ~?1~
+#Ubrania
+[2: 1] Są to 3 jednakowe bluzki. ~3~
+[3: 1] Na metce zauważasz logo Guczi. ~?1~
 
-#Siodło
-[4: 1] Siodło wygląda nowe. ~5~
-[5: 1] Zupełnie jakby nie zostało nigdy zużyte... ~?1~
+#Rekin z nogami
+[4: 7] O mój Boże!. ~5~
+[5: 7] To Tung Tung Tung Sahur! ~6~
+[6: 7] ... ~7~
+[7: 7] A... ~8~
+[8: 7] Jednak to nie on... ~?1~
 
-#Koszula
-[6: 3] Koszula jest brudna od piasku, błota i... piór... ~?1~
+#Słoik
+[9: 6] Słoik jest do połowy pełny... ~10~
+[10: 6] A może... ~11~
+[11: 6] Jest do połowy pusty??? ~?1~
 
-#Album
-[7: 2] Stary album z zdjęciami. ~8~
-[8: 2] Czy chcesz go otworzyc? ~?2~
+#Zeszyt
+[12: 3] Zeszyt z podpisem ,,Ofiary". ~13~
+[13: 3] Czy chcesz go otworzyć? ~?2~
 
-[9: 5] Chyba wiesz kto może być właścicielem tej walizki... ~10 &1~
-[10: 0] ~11~
-[11: 0] Chyba już wiesz kto jest właścicielem tej walizki. ~10~
+#Telefon
+[14: 2] Nie mam do kogo zadzwonić... ~?1~
+
+#Open zeszyt
+[15: 4] W zeszycie w gąszczu notatek, twoją uwagę przykuwają numeru telefonów. ~17~
+
+########
+# Secound #
+########
+[16:0] ~17~
+[17: 0] Co chcesz zbadać w walizce? ~?3~
+
+#Ubrania
+[18: 1] Są to 3 jednakowe bluzki. ~19~
+[19: 1] Na metce zauważasz logo Guczi. ~?3~
+
+#Rekin z nogami
+[20: 7] O mój Boże!. ~21~
+[21: 7] To Tung Tung Tung Sahur! ~22~
+[22: 7] ... ~23~
+[23: 7] A... ~24~
+[24: 7] Jednak to nie on... ~?3~
+
+#Słoik
+[25: 6] Słoik jest do połowy pełny... ~26~
+[26: 6] A może... ~27~
+[27: 6] Jest do połowy pusty??? ~?3~
+
+#Zeszyt
+[28: 4] Numery telefonów. ~?3~
+
+#Telefon
+[29: 2] Pod jaki numer chcesz zadzwonić? ~?4~
+
+##########
+# Telephones  #
+##########
+
+[30: 2] W słuchawce słyszysz odgłosy paniki i strachu. ~31~
+[31: 2] Po chwili odzywa piskliwy lękliwy głosik. ~32~
+%1% 
+[32: 2] Biuro... ~33~
+[33: 2] Jest dziś zamknięte...! ~34~
+%0% 
+[34: 2] Połączenie gwałtownie się urywa. ~52~
+
+[35: 2] Numer nie odbiera... ~29~
+
+%2%
+[36: 2]  Błagam litości! ~37~
+[37: 2] Dzwoni pani już 5 raz w tym tygodniu! ~38~
+[38: 2] A MAMY PONIEDZIAŁEK! ~39~
+%0%
+[39: 2] Starasz się spokojnie wyjaśnić swoją sytuacje. ~40~
+%2%
+[40: 2] Ach... Szukasz właściciela walizki? ~41~
+[41: 2] To pani Karyna J... Kobieta z piekła rodem. ~42~
+[42: 2] Łatwo ją będzie namierzyć. ~43~
+[43: 2] Jej Brajan jest głośniejszy niż samoloty... ~44~
+[44: 2] Napewno ją poznasz. ~45~
+[45: 2] Zawsze ma Brajana na rękach i mocny makijaż. ~46~
+[46: 2] A właśnie! ~47~
+[47: 2] Możesz wykreślić mój numer z jej zeszytu? ~?5~
+
+[48: 2] Dzięki ci dobry człowieku. ~49~ 
+[49: 2] Kimkolwiek jesteś...  ~51~
+
+[50: 2] A idź w diabły! ~51~
+
+%0%
+[51: 2] Połączenie się urywa. ~70 &1~
+
+###########
+# Telephones 2  #
+###########
+
+[52: 2] Pod jaki numer chcesz zadzwonić? ~?6~
+
+[53: 2] Numer nie odbiera... ~52~
+
+%2%
+[54: 2]  Błagam litości! ~55~
+[55: 2] Dzwoni pani już 5 raz w tym tygodniu! ~56~
+[56: 2] A MAMY PONIEDZIAŁEK! ~57~
+%0%
+[57: 2] Starasz się spokojnie wyjaśnić swoją sytuacje. ~58~
+%2%
+[58: 2] Ach... Szukasz właściciela walizki? ~59~
+[59: 2] To pani Karyna J... Kobieta z piekła rodem. ~60~
+[60: 2] Łatwo ją będzie namierzyć. ~61~
+[61: 2] Jej Brajan jest głośniejszy niż samoloty... ~62~
+[62: 2] Napewno ją poznasz. ~63~
+[63: 2] Zawsze ma Brajana na rękach i mocny makijaż. ~64~
+[64: 2] A właśnie! ~65~
+[65: 2] Możesz wykreślić mój numer z jej zeszytu? ~?7~
+
+[66: 2] Dzięki ci dobry człowieku. ~67~ 
+[67: 2] Kimkolwiek jesteś...  ~69~
+
+[68: 2] A idź w diabły! ~69~
+
+%0%
+[69: 2] Połączenie się urywa. ~70 &1~
+
+[70: 0]  Już wiesz komu zwrócić tą walizkę...~71~
+[71: 0] ~70~
 
 @@@@@
 
+%0%
+
 ?1: 0?
-~2~ Lasso
-~4~ Siodlo
-~6~ Koszulę
-~7~ Album
+~2~ Ubrania
+~4~ Rekina z nogami
+~9~ Słoik
+~12~ Zeszyt
+~14~ Telefon
 ~0~ Odejdź
 ?
 
-?2: 2?
-~9~ Tak
+?2: 3?
+~15~ Tak
 ~1~ Nie
 ?
 
-&1& W1 find
+?3: 0?
+~18~ Ubrania
+~20~ Rekina z nogami
+~25~ Słoik
+~28~ Zeszyt
+~29~ Telefon
+~16~ Odejdź
+?
+
+?4: 2?
+~30~ 676 767 676
+~35~ 533 345 626
+~36~ 693 386 803
+~35~ 609 524 648
+?
+
+?5: 2?
+~48~ Tak
+~50~ Nie
+?
+
+?6: 2?
+~52~ 676 767 676
+~52~ 533 345 626
+~54~ 693 386 803
+~52~ 609 524 648
+?
+
+?7: 2?
+~66~ Tak
+~68~ Nie
+?
+
+&1& W2 find

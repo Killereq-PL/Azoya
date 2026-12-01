@@ -1,0 +1,87 @@
+2720 0 340 750
+
+#0-Hello 1-Sad 2-Yupii 
+../../../img/karyna.png
+#Texture variant size
+600 850
+
+^0: 0^
+{Karyna}
+#Dialog background color
+0 0 255
+#Dialog border color
+100 100 255
+#Dialog text color
+0 0 0
+#Input background color
+255 0 0
+#Input border color
+255 100 100
+#Input text color
+0 0 0
+
+^1: 0^
+{}
+#Dialog background color
+0 0 255
+#Dialog border color
+100 100 255
+#Dialog text color
+0 0 0
+#Input background color
+255 0 0
+#Input border color
+255 100 100
+#Input text color
+0 0 0
+
+^2: 0^
+{Brajanek}
+#Dialog background color
+0 0 255
+#Dialog border color
+100 100 255
+#Dialog text color
+0 0 0
+#Input background color
+255 0 0
+#Input border color
+255 100 100
+#Input text color
+0 0 0
+
+%0%
+[1: 3] To niedopuszczalne! ~2~
+[2: 1] W tamtej walizce były ubranka mojego Brajanka! ~3~
+[3: 3] Chcę rozmawiać z kierownikiem! ~4~
+[4: 1] Ty! ~5~
+[5: 1] Pracujesz tu?! ~6~
+%1%
+[6: 1] Próbujesz grzecznie wytłumaczyć, iż nie. ~7~
+%0%
+[7: 3] To co mi głowę zawracasz?! ~8~
+%2%
+[8: 3] Weee!!! Weee!!! ~9~
+%0%
+[9: 2] Ciii spokojnie Brajanku... ~10~ 
+[10: 2] Mamusia zaraz odzyska twoje Gucci. ~11~
+[11: 3] Chce rozmawiać z kierownikiem! ~12~
+
+[12: 1] ~13~
+[13: 3] Mówiłam ci abyś mi głowy nie zawracał! ~14~
+[14: 3] Chce rozmawiać z kierownikiem! ~12~
+
+
+
+$W2 find$ ~15~
+[15: 3] Mówiłam ci abyś... ~16~
+[16: 1] Hmm? ~17~
+[17: 1] Masz moją walizkę? ~18~
+[18: 3] Nareszcie! ~19~
+[19: 3] Co wam tyle zajęło w tej obsłudze?! ~20~
+[20: 1] Wystawie wam negatywną opinię! ~21~
+%1%
+[21:0] Karyna odchodzi naburmuszona. ~22 &1~
+[22:0] ~22~
+
+&1& W2 return
