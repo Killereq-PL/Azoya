@@ -11,7 +11,7 @@ azoya::Npc azoya::Npc_parser::Parse_npc_config_file(const std::filesystem::path 
     file.open(path);
     if(!file)
     {
-        std::cerr << "FAIL TO OPEN FILE!\n";
+        std::cerr << "ERROR::NPC_PARSER::Fail to open file.\n";
     }
 
     std::wostringstream ss{};

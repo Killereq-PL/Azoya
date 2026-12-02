@@ -1,0 +1,49 @@
+340 0 340 750
+
+#0-Hello 1-Sad 2-Yupii 
+../../../img/npcs/anonim.png
+#Texture variant size
+600 850
+
+^0: 0^
+{Kowboj}
+#Dialog background color
+0 0 255
+#Dialog border color
+100 100 255
+#Dialog text color
+0 0 0
+#Input background color
+255 0 0
+#Input border color
+255 100 100
+#Input text color
+0 0 0
+
+
+%0%
+[1: 1] Czołem partnerze! ~2~
+[2: 3] Nie widział ty może gdzie mojej walizki? ~3~
+[3: 1] W tym miejscu jest większy rozgardiasz niż w saloonie... ~4~
+[4: 1] Nigdy więcej nie latam tym ,,Rayanerem''... ~5~
+[5: 2] Przez ten cały bajzel spóznię się na moje rancho... ~6~
+[6: 3] Moja kura Koko na mnie czeka! ~7~
+[7: 2] Biedaczka strasznie się stresuje przez ten film w którym ma zagrać. ~8~
+[8: 2] ~9~
+[9: 3] Musze jak najprędzej dostać się na Ranczo! ~10~
+[10: 2] Koko czeka! ~8~
+
+$W1 find$ ~11~
+[11: 1] ~12~
+[12: 2] Znalazleś moją walizke? ~13~
+[13: 3] Yihha! ~14~
+[14: 1] Dzięki wielkie Druchu! ~15~
+[15: 1] Mogę teraz wracać do Koko! ~16~
+[16: 2] Bywaj! ~17 &1~
+[17: 2] ~17~;
+
+&1& W1 return
+
+@@@@@
+
+

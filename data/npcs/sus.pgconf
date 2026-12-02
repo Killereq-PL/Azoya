@@ -1,0 +1,31 @@
+2040 0 340 750
+
+#0-NOTHING 1-CALM 2-SUS 3-RIZZ
+../../../img/npcs/sus.png
+#Texture variant size
+600 850
+
+^0: 0^
+{Podejrzany typ}
+#Dialog background color
+200 30 226
+#Dialog border color
+110 40 120
+#Dialog text color
+0 0 0
+#Input background color
+200 30 226
+#Input border color
+110 40 120
+#Input text color
+0 0 0
+
+%0%
+[1: 3] Hejka koleżko. ~2~
+[2: 2] Mógłbym cię prosić o przysługę? ~3~
+[3: 2] Widzisz moja walizka się zapodziała. ~4~
+[4: 1] A ja jej dość pilnie potrzebuje... ~5~
+[5: 3] Więc jeśli byś ją znalazł przynieś ją jak najszybciej do mnie. ~6~
+[6: 2] Wynagrodzę ci to... ~7~
+[7: 1] ~8~
+[8: 1] Proszę cię pośpiesz się. ~7~
