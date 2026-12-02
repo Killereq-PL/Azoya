@@ -1,0 +1,71 @@
+#0-NOTHING 1-SADDLE 2-ALBUM 3-SHIRT 4-LASSO 5-REVEAL
+../../../img/suitcases/sus_items.png
+#Texture variant size
+1024 787
+
+^0: 0^
+{}
+#Dialog background color
+200 150 0
+#Dialog border color
+255 255 0
+#Dialog text color
+0 0 0
+#Input background color
+200 150 0
+#Input border color
+255 255 0
+#Input text color
+0 0 0
+#Font sizes
+35 35
+
+%0%
+[1: 0] Co chcesz zbadać w walizce? ~?1~
+
+[2: 3] Na dowodzie pisze: ,,Witold Mołoczek. Obywatel Agarty". ~3~
+[3: 3] Dziwne... ~4~
+[4: 0] Teraz już przynajmniej wiesz kto jest właścicielem walizki. ~5~
+[5: 0] Możesz już ją zwrócić... ~6~
+[6: 0] Coś jednak nie daje ci spokoju... ~1 &1~
+
+[7: 2] Hmm... ~8~ 
+[8: 2] Śmingus dyngus był dawno temu... ~1~
+
+[9: 1] Hmm... Dziwne to pudełko... ~10~
+[10: 1] To chyba naprawdę jest bomba! ~11~
+[11: 1] Czy chcesz spróbować ją rozbroić? ~?2~
+
+[12: 4] ... ~13~
+[13: 4] Boisz się otwierać tej paczki... ~1~
+
+[14: 5] Ale śmieszny pieniążek... ~1~
+
+[15: 6] To musi być profesjonalny szpieg... ~16~
+[16: 6] Ciekawe czy ma swoją fortece... ~1~
+
+#######
+# Bomb  #
+#######
+[17 : 1] Bomba... ~1~
+
+@@@@@
+
+?1: 0?
+~2~ Dowód osobisty
+~7~ Pistolet na wodę
+~9~ Pudełko wyglądająca jak bomba
+~12~ Tajemnicza paczka
+~14~ Pieniążek
+~15~ Przebranie
+~0~ Odejdź
+?
+
+?2: 1?
+~17~ Tak
+~1~ Nie
+?
+
+&1& W4 find
+&2& Bad ending
+&3& Bomb defuse

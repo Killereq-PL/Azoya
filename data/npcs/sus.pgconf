@@ -19,13 +19,16 @@
 110 40 120
 #Input text color
 0 0 0
+#Font sizes
+35 35
 
 %0%
 [1: 3] Hejka koleżko. ~2~
-[2: 2] Mógłbym cię prosić o przysługę? ~3~
-[3: 2] Widzisz moja walizka się zapodziała. ~4~
-[4: 1] A ja jej dość pilnie potrzebuje... ~5~
-[5: 3] Więc jeśli byś ją znalazł przynieś ją jak najszybciej do mnie. ~6~
-[6: 2] Wynagrodzę ci to... ~7~
-[7: 1] ~8~
-[8: 1] Proszę cię pośpiesz się. ~7~
+[2: 3] Nazywam się Witold Mołoczek. ~3~
+[3: 2] Mógłbym cię prosić o przysługę? ~4~
+[4: 2] Widzisz moja walizka się zapodziała. ~5~
+[5: 1] A ja jej dość pilnie potrzebuje... ~6~
+[6: 3] Więc jeśli byś ją znalazł przynieś ją jak najszybciej do mnie. ~7~
+[7: 2] Wynagrodzę ci to... ~8~
+[8: 1] ~9~
+[9: 1] Proszę cię pośpiesz się. ~8~

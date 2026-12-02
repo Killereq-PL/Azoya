@@ -39,7 +39,7 @@ public:
 
     void Set_color_set(const Dialog_color_set & color_set);
 
-    void Set_character_size( uint16_t new_size );
+    void Set_text_size( uint16_t new_size );
 
 private:
     virtual void draw(sf::RenderTarget & target, sf::RenderStates states) const override;
@@ -48,6 +48,8 @@ private:
     void Format_text(uint32_t which);
 
     uint32_t current_dialog_id{};
+
+    uint16_t font_size{65};
 
     bool is_animation_running{};
     bool is_name_enabled{};

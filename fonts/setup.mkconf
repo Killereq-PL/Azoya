@@ -1,4 +1,10 @@
-#0 - Cowboy font
-../../../fonts/kowboj.ttf
+#0 - Base font
+../../../fonts/base.ttf
 #1 - Elder font
 ../../../fonts/stary.ttf
+#2 - Programer font
+../../../fonts/programer.ttf
+#3 - Fan
+../../../fonts/fan.otf
+#4 - Sus font
+../../../fonts/sus.otf

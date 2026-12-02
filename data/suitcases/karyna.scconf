@@ -17,6 +17,8 @@
 110 40 120
 #Input text color
 0 0 0
+#Font sizes
+35 35
 
 ^1: 0^
 {Jakaś pani}
@@ -32,6 +34,8 @@
 110 40 120
 #Input text color
 0 0 0
+#Font sizes
+35 35
 
 ^2: 0^
 {Jakiś człowiek}
@@ -47,6 +51,8 @@
 110 40 120
 #Input text color
 0 0 0
+#Font sizes
+35 35
 
 [1: 0] Co chcesz zbadać w walizce? ~?1~
 
@@ -111,7 +117,7 @@
 [30: 2] W słuchawce słyszysz odgłosy paniki i strachu. ~31~
 [31: 2] Po chwili odzywa piskliwy lękliwy głosik. ~32~
 %1% 
-[32: 2] Biuro... ~33~
+[32: 2] B-b-biuro... ~33~
 [33: 2] Jest dziś zamknięte...! ~34~
 %0% 
 [34: 2] Połączenie gwałtownie się urywa. ~52~

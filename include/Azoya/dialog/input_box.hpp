@@ -32,6 +32,10 @@ public:
     void Set_outline_color(sf::Color new_color);
     void Set_text_color(sf::Color new_color);
 
+    void Set_position(sf::Vector2f new_position);
+    void Set_size(sf::Vector2f new_size);
+    void Set_text_size(uint16_t new_text_size);
+
     void Set_font(const sf::Font & new_font);
 
     void Set_color_set(const Dialog_color_set & color_set);
@@ -52,6 +56,7 @@ private:
 
     uint32_t current_option_id{};
 
+    uint16_t text_size{35};
     sf::RectangleShape main_box{};
 
     sf::Color background_color{};

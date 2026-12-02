@@ -19,9 +19,11 @@
 110 40 120
 #Input text color
 0 0 0
+#Font sizes
+35 35
 
 %0%
-[1: 4] Guten tag! ~2~
+[1: 4] Gluten tag! ~2~
 [2: 3] Co myślisz o moim europejskim? ~3~
 [3: 1] Nie mogę uwierzyć że nareszcie jestem w Europie! ~4~
 [4: 1] Uwielbiam kulturę tego kraju! ~5~

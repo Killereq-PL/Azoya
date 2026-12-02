@@ -15,7 +15,7 @@ void azoya::Dialog_box::Init(const sf::Font & font, sf::Color background_color, 
     box.setPosition({100, 300});
 
     current_animation_text.setFont(font);
-    current_animation_text.setCharacterSize(35);
+    current_animation_text.setCharacterSize(font_size);
     current_animation_text.setFillColor( sf::Color::Black );
     current_animation_text.setPosition( (box.getPosition() + sf::Vector2f{5, 5}) );
 
@@ -78,7 +78,7 @@ void azoya::Dialog_box::Update()
 uint32_t azoya::Dialog_box::Add_dialog_option(const sf::String & content)
 {
     dialogs_content.emplace_back(*font, content);
-    dialogs_content.back().setCharacterSize(35);
+    dialogs_content.back().setCharacterSize(font_size);
     dialogs_content.back().setFillColor( sf::Color::Black );
     dialogs_content.back().setPosition( (box.getPosition() + sf::Vector2f{5, 5}) );
 
@@ -199,23 +199,16 @@ void azoya::Dialog_box::Set_text_color(sf::Color new_color)
 
 void azoya::Dialog_box::Set_color_set(const Dialog_color_set & color_set)
 {
-    box.setFillColor( color_set.dialog_bg_color );
-    name_box.setFillColor( color_set.dialog_bg_color );
-
-    box.setOutlineColor( color_set.dialog_border_color );
-    name_box.setOutlineColor( color_set.dialog_border_color );
-
-    for(auto & text : dialogs_content)
-    {
-        text.setFillColor( color_set.dialog_text_color );
-    }
-
-    current_animation_text.setFillColor( color_set.dialog_text_color );
-    name.setFillColor( color_set.dialog_text_color );
+    Set_background_color( color_set.dialog_bg_color );
+    Set_outline_color( color_set.dialog_border_color );
+    Set_text_color( color_set.dialog_text_color );
+    Set_text_size( color_set.dialog_text_size );
 }
 
-void azoya::Dialog_box::Set_character_size(uint16_t new_size)
+void azoya::Dialog_box::Set_text_size(uint16_t new_size)
 {
+    this->font_size = new_size;
+
     for(auto & text : dialogs_content)
     {
         text.setCharacterSize( new_size );;

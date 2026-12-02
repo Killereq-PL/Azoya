@@ -81,7 +81,7 @@ uint32_t azoya::Input_box::Add_option_pack(std::initializer_list<std::wstring_vi
         option_pack.texts.emplace_back(*font);
         auto & text = option_pack.texts.back();
         text.setString( texts.begin()[i] );
-        text.setCharacterSize(35);
+        text.setCharacterSize(text_size);
         text.setPosition(( box.getPosition() + sf::Vector2f{5, 0} ));
         text.setFillColor(text_color);
 
@@ -117,7 +117,7 @@ uint32_t azoya::Input_box::Add_option_pack(std::span<std::wstring_view> texts, s
         option_pack.texts.emplace_back(*font);
         auto & text = option_pack.texts.back();
         text.setString( texts[i] );
-        text.setCharacterSize(35);
+        text.setCharacterSize(text_size);
         text.setPosition(( box.getPosition() + sf::Vector2f{5, -5} ));
         text.setFillColor(text_color);
 
@@ -189,6 +189,71 @@ void azoya::Input_box::Set_text_color(sf::Color new_color)
     }
 }
 
+void azoya::Input_box::Set_position(sf::Vector2f new_position)
+{
+    main_box.setPosition(new_position);
+
+    for(auto & option_pack : options_packs)
+    {
+        auto & texts = option_pack.texts;
+        sf::Vector2f box_size = {main_box.getSize().x, main_box.getSize().y / texts.size()};
+
+        sf::Vector2f next_box_offset{ main_box.getPosition() };
+        for(uint32_t i{}; i < texts.size(); i++)
+        {
+
+            auto & box = option_pack.boxes[i];
+
+            box.setPosition(next_box_offset);
+
+            next_box_offset.y += box_size.y;
+
+            auto & text = option_pack.texts[i];
+            text.setPosition(( box.getPosition() + sf::Vector2f{5, -5} ));
+        }
+    }
+}
+
+void azoya::Input_box::Set_size(sf::Vector2f new_size)
+{
+    main_box.setSize( new_size );
+
+    for(auto & option_pack : options_packs)
+    {
+        auto & texts = option_pack.texts;
+        sf::Vector2f box_size = {main_box.getSize().x, main_box.getSize().y / texts.size()};
+
+        sf::Vector2f next_box_offset{ main_box.getPosition() };
+        for(uint32_t i{}; i < texts.size(); i++)
+        {
+
+            auto & box = option_pack.boxes[i];
+
+            box.setSize(box_size);
+            box.setPosition(next_box_offset);
+
+            next_box_offset.y += box_size.y;
+
+            auto & text = option_pack.texts[i];
+            text.setCharacterSize(text_size);
+            text.setPosition(( box.getPosition() + sf::Vector2f{5, -5} ));
+        }
+    }
+}
+
+void azoya::Input_box::Set_text_size(uint16_t new_text_size)
+{
+    text_size = new_text_size;
+
+    for(auto & pack : options_packs)
+    {
+        for(auto & text : pack.texts)
+        {
+            text.setCharacterSize( new_text_size );
+        }
+    }
+}
+
 void azoya::Input_box::Set_font(const sf::Font & new_font)
 {
     this->font = &new_font;
@@ -201,8 +266,8 @@ void azoya::Input_box::Set_font(const sf::Font & new_font)
         for(uint32_t j{}; j < options_packs[i].texts.size(); j++)
         {
             texts[j].setFont(new_font);
-            texts[j].setCharacterSize(35);
-            texts[j].setPosition(( boxes[j].getPosition() + sf::Vector2f{5, -5} ));
+            texts[j].setCharacterSize(text_size);
+            texts[j].setPosition(( boxes[j].getPosition() + sf::Vector2f{5, -static_cast<float>(text_size) / 7.0f} ));
             texts[j].setFillColor(text_color);
         }
     }
@@ -210,39 +275,10 @@ void azoya::Input_box::Set_font(const sf::Font & new_font)
 
 void azoya::Input_box::Set_color_set(const Dialog_color_set & color_set)
 {
-    background_color = color_set.input_bg_color;
-
-    main_box.setFillColor( color_set.input_bg_color );
-
-    for(auto & option_pack : options_packs)
-    {
-        for(auto & box : option_pack.boxes)
-        {
-            box.setFillColor(color_set.input_bg_color);
-        }
-    }
-
-    border_color = color_set.input_border_color;
-
-    main_box.setOutlineColor( color_set.input_border_color );
-
-    for(auto & option_pack : options_packs)
-    {
-        for(auto & box : option_pack.boxes)
-        {
-            box.setOutlineColor(color_set.input_border_color);
-        }
-    }
-
-    text_color = color_set.input_text_color;
-
-    for(auto & pack : options_packs)
-    {
-        for(auto & text : pack.texts)
-        {
-            text.setFillColor( color_set.input_text_color );
-        }
-    }
+    Set_background_color( color_set.input_bg_color );
+    Set_outline_color( color_set.input_border_color );
+    Set_text_color( color_set.input_text_color );
+    Set_text_size( color_set.input_text_size );
 }
 
 void azoya::Input_box::draw(sf::RenderTarget & target, sf::RenderStates strates) const
@@ -251,12 +287,12 @@ void azoya::Input_box::draw(sf::RenderTarget & target, sf::RenderStates strates)
 
     for(auto & box : options_packs[current_option_id].boxes)
     {
-        target.draw(box);
+        target.draw(box, strates);
     }
 
     for(auto & text : options_packs[current_option_id].texts)
     {
-        target.draw(text);
+        target.draw(text, strates);
     }
 }
 

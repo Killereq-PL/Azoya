@@ -236,6 +236,24 @@ void azoya::Dialog_parser::Parse_line(std::wstring_view line)
 
             currently_parsed_set.input_text_color = input_text_color;
 
+            line_mode = Line_mode::TEXT_SIZE;
+            break;
+        }
+        case Line_mode::TEXT_SIZE:
+        {
+            auto dialog_text_size_start_pos = line.find_first_not_of(L" ");
+            auto dialog_text_size_end_pos = line.find_first_of(L" ", dialog_text_size_start_pos);
+            auto dialog_text_size_str = line.substr(dialog_text_size_start_pos, dialog_text_size_end_pos - dialog_text_size_start_pos);
+
+            Convert_string_to_number(dialog_text_size_str, currently_parsed_set.dialog_text_size, "Dialog text size");
+
+            auto input_text_size_start_pos = line.find_first_not_of(L" ", dialog_text_size_end_pos);
+            auto input_text_size_end_pos = line.find_first_of(L" ", input_text_size_start_pos);;
+            auto input_text_size_str = line.substr(input_text_size_start_pos, input_text_size_end_pos - input_text_size_start_pos);
+
+            Convert_string_to_number(input_text_size_str, currently_parsed_set.input_text_size, "Input text size");
+
+
             current_manager.color_sets.push_back( currently_parsed_set );
 
             if(current_manager.color_sets.size() == 1)
