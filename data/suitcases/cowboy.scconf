@@ -6,19 +6,19 @@
 ^0: 0^
 {}
 #Dialog background color
-200 150 0
+166 155 114
 #Dialog border color
-255 255 0
+116 88 38
 #Dialog text color
-0 0 0
+57 43 19
 #Input background color
-200 150 0
+166 155 114
 #Input border color
-255 255 0
+116 88 38
 #Input text color
-0 0 0
+57 43 19
 #Font sizes
-35 35
+65 35
 
 [1: 0] Co chcesz zbadać w walizce? ~?1~
 

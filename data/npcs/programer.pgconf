@@ -8,36 +8,36 @@
 ^0: 0^
 {Programista}
 #Dialog background color
-0 0 255
+96 210 96
 #Dialog border color
-100 100 255
+30 234 49
 #Dialog text color
-0 0 0
+10 86 24
 #Input background color
-255 0 0
+96 210 96
 #Input border color
-255 100 100
+30 234 49
 #Input text color
-0 0 0
+10 86 24
 #Font sizes
-35 35
+65 65
 
 ^1: 0^
 {}
 #Dialog background color
-0 0 255
+202 172 128
 #Dialog border color
-100 100 255
+173 133 73
 #Dialog text color
-0 0 0
+79 60 33
 #Input background color
-255 0 0
+202 172 128
 #Input border color
-255 100 100
+173 133 73
 #Input text color
-0 0 0
+79 60 33
 #Font sizes
-35 35
+65 65
 
 %0%
 [1: 1] Arch linux to najlepsze dystro! ~2~

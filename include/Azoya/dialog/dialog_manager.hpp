@@ -50,7 +50,7 @@ private:
     int64_t last_color_set_id{-1};
 
     std::unordered_map<uint32_t, std::wstring> events_name{};
-    std::unordered_map<std::wstring, uint> event_bookmarks{};
+    std::unordered_map<std::wstring, uint32_t> event_bookmarks{};
 
     std::vector<Dialog_color_set> color_sets{};
     std::vector<sf::String> names{};

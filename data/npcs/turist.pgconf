@@ -8,19 +8,19 @@
 ^0: 0^
 {Amerykański turysta}
 #Dialog background color
-200 30 226
+232 251 51
 #Dialog border color
-110 40 120
+196 192 18
 #Dialog text color
-0 0 0
+138 141 17
 #Input background color
-200 30 226
+232 251 51
 #Input border color
-110 40 120
+196 192 18
 #Input text color
-0 0 0
+138 141 17
 #Font sizes
-35 35
+65 65
 
 %0%
 [1: 4] Gluten tag! ~2~

@@ -14,11 +14,6 @@ void azoya::Game::Setup()
 
     Dialog_parser::Parse_fonts("../../../fonts/setup.mkconf");
 
-
-    if(!font.openFromFile( "../../../fonts/Kotek.otf" ) )
-    {
-        std::cerr << "ERROR::GAME::Failed to load font.\n";
-    }
     if(!sound_bufer.loadFromFile("../../../audio/litera.wav"))
     {
         std::cerr << "ERROR::GAME::Failed to load letter sound.\n";
@@ -29,6 +24,16 @@ void azoya::Game::Setup()
     if(!Npc::world_texture.loadFromFile("../../../img/npcs/world_sprites.png"))
     {
         std::cerr << "ERROR::GAME::Failed to load world npc texture.\n";
+    }
+
+    if(!bad_ending_texture.loadFromFile("../../../img/bad_ending.png"))
+    {
+        std::cerr << "ERROR::GAME::Failed to load bad ending texture.\n";
+    }
+
+    if(!good_ending_texture.loadFromFile("../../../img/good_ending.png"))
+    {
+        std::cerr << "ERROR::GAME::Failed to load good ending texture.\n";
     }
 
     cowboy_npc = Npc::parser.Parse_npc_config_file("../../../data/npcs/cowboy.pgconf");
@@ -76,17 +81,17 @@ void azoya::Game::Setup()
 
 
     //First slot
-    cowboy_npc.world_sprite.setPosition({375, 325});
-    tourist_npc.world_sprite.setPosition({375, 325});
+    cowboy_npc.world_sprite.setPosition({375, 260});
+    tourist_npc.world_sprite.setPosition({375, 260});
     //Secound slot
-    mother_npc.world_sprite.setPosition({710, 325});
-    elder_npc.world_sprite.setPosition({710, 325});
+    mother_npc.world_sprite.setPosition({710, 280});
+    elder_npc.world_sprite.setPosition({700, 270});
     //Third slot
-    karen_npc.world_sprite.setPosition({1000, 325});
-    programer_npc.world_sprite.setPosition({1000, 325});
+    karen_npc.world_sprite.setPosition({1000, 260});
+    programer_npc.world_sprite.setPosition({1000, 270});
     //Four slot
-    super_fan_npc.world_sprite.setPosition({1300, 325});
-    sus_npc.world_sprite.setPosition({1300, 325});
+    super_fan_npc.world_sprite.setPosition({1300, 260});
+    sus_npc.world_sprite.setPosition({1300, 260});
 
     help_npc.world_sprite.setPosition({1600, 200});
 
@@ -208,10 +213,16 @@ void azoya::Game::Setup()
     cowboy_suitcase.Init("../../../data/suitcases/cowboy.scconf");
     karen_suitcase.Init("../../../data/suitcases/karyna.scconf");
     sus_suitcase.Init("../../../data/suitcases/sus.scconf");
+    super_fan_suitcase.Init("../../../data/suitcases/fan.scconf");
 
     if(!cowboy_suitcase.suitcase_texture.loadFromFile("../../../img/suitcases/cowboy_suitcase.png"))
     {
         std::cerr << "ERROR::GAME::Failed to load cowboy suitcase texture.\n";
+    }
+
+    if(!super_fan_suitcase.suitcase_texture.loadFromFile("../../../img/suitcases/fan_suitcase.png"))
+    {
+        std::cerr << "ERROR::GAME::Failed to load fan suitcase texture\n";
     }
 
     if(!karen_suitcase.suitcase_texture.loadFromFile("../../../img/suitcases/karyna_suitcase.png"))
@@ -227,11 +238,14 @@ void azoya::Game::Setup()
     cowboy_suitcase.dialog_manager->sprite.setTexture( cowboy_suitcase.dialog_manager->texture, true );
     cowboy_suitcase.dialog_manager->sprite.setTextureRect( cowboy_suitcase.dialog_manager->tex_changer.Get_variant_rect( 0 ) );
 
+    super_fan_suitcase.dialog_manager->sprite.setTexture( super_fan_suitcase.dialog_manager->texture, true );
+    super_fan_suitcase.dialog_manager->sprite.setTextureRect( super_fan_suitcase.dialog_manager->tex_changer.Get_variant_rect( 0 ) );
+
     karen_suitcase.dialog_manager->sprite.setTexture( karen_suitcase.dialog_manager->texture, true );
     karen_suitcase.dialog_manager->sprite.setTextureRect( karen_suitcase.dialog_manager->tex_changer.Get_variant_rect( 0 ) );
 
-    sus_suitcase.dialog_manager->sprite.setTexture( karen_suitcase.dialog_manager->texture, true );
-    sus_suitcase.dialog_manager->sprite.setTextureRect( karen_suitcase.dialog_manager->tex_changer.Get_variant_rect( 0 ) );
+    sus_suitcase.dialog_manager->sprite.setTexture( sus_suitcase.dialog_manager->texture, true );
+    sus_suitcase.dialog_manager->sprite.setTextureRect( sus_suitcase.dialog_manager->tex_changer.Get_variant_rect( 0 ) );
 
 
     cowboy_suitcase.suitcase_sprite.setTexture(cowboy_suitcase.suitcase_texture, true);
@@ -241,13 +255,20 @@ void azoya::Game::Setup()
     cowboy_suitcase.dialog_manager->dialog_box.Set_position( {120, 750} );
     cowboy_suitcase.dialog_manager->sprite.setPosition( {400, 100} );
 
+    super_fan_suitcase.suitcase_sprite.setTexture(super_fan_suitcase.suitcase_texture, true);
+    super_fan_suitcase.suitcase_sprite.setPosition( {300, -50} );
+    super_fan_suitcase.dialog_manager->dialog_box.Set_text_speed( Dialog_box::Text_speed::FAST );
+    super_fan_suitcase.dialog_manager->dialog_box.Set_size( {1680, 240} );
+    super_fan_suitcase.dialog_manager->dialog_box.Set_position( {120, 750} );
+    super_fan_suitcase.dialog_manager->sprite.setPosition( {400, 100} );
+
     karen_suitcase.suitcase_sprite.setTexture(karen_suitcase.suitcase_texture, true);
     karen_suitcase.suitcase_sprite.setPosition( {300, -50} );
     karen_suitcase.dialog_manager->dialog_box.Set_text_speed( Dialog_box::Text_speed::FAST );
     karen_suitcase.dialog_manager->dialog_box.Set_size( {1680, 240} );
     karen_suitcase.dialog_manager->dialog_box.Set_position( {120, 750} );
     karen_suitcase.dialog_manager->sprite.setPosition( {350, 100} );
-    karen_suitcase.dialog_manager->input_box.Set_size( {1680, 330} );
+    karen_suitcase.dialog_manager->input_box.Set_size( {1680, 280} );
     karen_suitcase.dialog_manager->input_box.Set_position( {120, 730} );
 
     sus_suitcase.suitcase_sprite.setTexture(sus_suitcase.suitcase_texture, true);
@@ -260,7 +281,7 @@ void azoya::Game::Setup()
     sus_suitcase.dialog_manager->input_box.Set_size( {1680, 300} );
     sus_suitcase.dialog_manager->input_box.Set_position( {120, 700} );
 
-    current_active_suitcase = &sus_suitcase;
+    current_active_suitcase = &cowboy_suitcase;
 }
 
 void azoya::Game::Start()
@@ -283,31 +304,39 @@ void azoya::Game::Annouce_event(std::wstring_view event_name)
         }
     }
 
+    help_npc.dialog_manager->React_to_dialog_event(event_name);
     current_active_suitcase->dialog_manager->React_to_dialog_event(event_name);
 
     if(event_name == L"W1 return")
     {
         active_npcs[0] = &tourist_npc;
-        current_active_suitcase = &karen_suitcase;
-        suitcase_sprite.setTextureRect( suticase_icon_tex_changer.Get_variant_rect( KAREN_ICON_ID ) );
+        current_active_suitcase = &super_fan_suitcase;
+        suitcase_sprite.setTextureRect( suticase_icon_tex_changer.Get_variant_rect( SUPERFAN_ICON_ID ) );
     }
     else if(event_name == L"W2 return")
     {
         active_npcs[3] = &sus_npc;
-        active_npcs[2] = &elder_npc;
-        current_active_suitcase = &super_fan_suitcase;
+        active_npcs[1] = &elder_npc;
+        current_active_suitcase = &karen_suitcase;
+        suitcase_sprite.setTextureRect( suticase_icon_tex_changer.Get_variant_rect( KAREN_ICON_ID ) );
     }
     else if(event_name == L"W3 return")
     {
         active_npcs[2] = &programer_npc;
+        current_active_suitcase = &sus_suitcase;
+        suitcase_sprite.setTextureRect( suticase_icon_tex_changer.Get_variant_rect( SUS_ICON_ID ) );
     }
     else if(event_name == L"Good ending")
     {
-
+        program_state = Program_state::ENDING;
+        ending_state = Ending_state::GOOD;
+        ending_sprite.setTexture(good_ending_texture, true);
     }
     else if(event_name == L"Bad ending")
     {
-
+        program_state = Program_state::ENDING;
+        ending_state = Ending_state::BAD;
+        ending_sprite.setTexture(bad_ending_texture, true);
     }
 }
 
@@ -396,6 +425,9 @@ void azoya::Game::React_to_event_main_menu(const sf::Event & event)
             if(start_button_sprite.getGlobalBounds().contains(mouse_pos))
             {
                 program_state = Program_state::GAME;
+                game_state = Game_state::DIALOG;
+                current_talking_npc = &help_npc;
+                current_talking_npc->dialog_manager->Click( {0,0} );
             }
         }
     }
@@ -617,11 +649,17 @@ void azoya::Game::Update_ending()
 
 void azoya::Game::React_to_event_ending(const sf::Event & event)
 {
-
+    if(auto key_pressed = event.getIf<sf::Event::KeyPressed>())
+    {
+        if(key_pressed->scancode == sf::Keyboard::Scan::Space)
+        {
+            window.close();
+        }
+    }
 }
 
 void azoya::Game::Render_ending()
 {
-
+    window.draw( ending_sprite );
 }
 

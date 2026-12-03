@@ -5,22 +5,22 @@
 #Texture variant size
 600 850
 
-^0: 0^
+^0: 4^
 {Podejrzany typ}
 #Dialog background color
-200 30 226
+142 142 142
 #Dialog border color
-110 40 120
+0 0 0
 #Dialog text color
-0 0 0
+35 35 35
 #Input background color
-200 30 226
+142 142 142
 #Input border color
-110 40 120
-#Input text color
 0 0 0
+#Input text color
+35 35 35
 #Font sizes
-35 35
+65 65
 
 %0%
 [1: 3] Hejka koleżko. ~2~
@@ -32,3 +32,24 @@
 [7: 2] Wynagrodzę ci to... ~8~
 [8: 1] ~9~
 [9: 1] Proszę cię pośpiesz się. ~8~
+
+$W4 find$ ~10~
+$Bomb defuse$ ~10~
+[10: 1] ~11~
+[11: 1] Znalazłeś moją walizkę? ~?1~
+[12: 3] No to się pośpiesz! ~10~
+
+[13: 2] Dziękuję. ~14~
+[14: 2] Teraz mogę wysadzić lotnisko. ~15~
+[15: 2] Co.... ~16~
+[16: 3] Jajco! ~17~
+[17: 3] ~17 &1~
+
+@@@@@
+
+?1 : 1?
+~13~ Tak
+~12~ Nie
+?
+
+&1& Bad ending

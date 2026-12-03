@@ -243,8 +243,6 @@ void azoya::Dialog_box::Format_text(uint32_t which)
 {
     auto box_length = box.getGlobalBounds().size.x - box.getGlobalBounds().position.x;
 
-    std::clog << "FORMAT: box size: " << box_length << '\n';
-
     sf::Text line{*font};
     sf::Text copy = dialogs_content[ which ];
     sf::Text word{*font};

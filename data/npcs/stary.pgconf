@@ -15,30 +15,30 @@
 #Dialog text color
 0 0 0
 #Input background color
-100 100 100
+182 182 182
 #Input border color
-150 150 150
+142 142 142
 #Input text color
 0 0 0
 #Font sizes
-35 35
+65 65
 
 ^1: 0^
 {}
 #Dialog background color
-0 0 255
+202 172 128
 #Dialog border color
-100 100 255
+173 133 73
 #Dialog text color
-0 0 0
+79 60 33
 #Input background color
-255 0 0
+202 172 128
 #Input border color
-255 100 100
+173 133 73
 #Input text color
-0 0 0
+79 60 33
 #Font sizes
-35 35
+65 65
 
 %0%
 [1: 4] Przeklęte lotniska! ~2~

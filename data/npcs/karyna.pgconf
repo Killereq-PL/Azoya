@@ -8,11 +8,11 @@
 ^0: 0^
 {Karyna}
 #Dialog background color
-0 0 255
+244 67 48
 #Dialog border color
-100 100 255
+172 12 12
 #Dialog text color
-0 0 0
+95 35 35
 #Input background color
 255 0 0
 #Input border color
@@ -20,41 +20,41 @@
 #Input text color
 0 0 0
 #Font sizes
-35 35
+65 65
 
 ^1: 0^
 {}
 #Dialog background color
-0 0 255
+202 172 128
 #Dialog border color
-100 100 255
+173 133 73
 #Dialog text color
-0 0 0
+79 60 33
 #Input background color
-255 0 0
+202 172 128
 #Input border color
-255 100 100
+173 133 73
 #Input text color
-0 0 0
+79 60 33
 #Font sizes
-35 35
+65 65
 
 ^2: 0^
 {Brajanek}
 #Dialog background color
-0 0 255
+92 156 234
 #Dialog border color
-100 100 255
+232 2 2
 #Dialog text color
-0 0 0
+96 0 0
 #Input background color
-255 0 0
+92 156 234
 #Input border color
-255 100 100
+232 2 2
 #Input text color
-0 0 0
+96 0 0
 #Font sizes
-35 35
+65 65
 
 %0%
 [1: 3] To niedopuszczalne! ~2~
@@ -79,7 +79,7 @@
 
 
 
-$W2 find$ ~15~
+$W3 find$ ~15~
 [15: 3] Mówiłam ci abyś... ~16~
 [16: 1] Hmm? ~17~
 [17: 1] Masz moją walizkę? ~18~
@@ -90,4 +90,4 @@ $W2 find$ ~15~
 [21:0] Karyna odchodzi naburmuszona. ~22 &1~
 [22:0] ~22~
 
-&1& W2 return
+&1& W3 return

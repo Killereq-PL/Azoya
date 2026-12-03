@@ -32,7 +32,13 @@ private:
         NONE,
         DIALOG,
         SUITCASE,
-    } game_state;
+    } game_state{};
+
+    enum class Ending_state
+    {
+        GOOD,
+        BAD,
+    } ending_state{};
 
     void Render();
     void Update();
@@ -93,12 +99,17 @@ private:
     sf::Texture background_texture{};
     sf::Sprite background_sprite{background_texture};
 
+    sf::Texture bad_ending_texture{};
+    sf::Texture good_ending_texture{};
+    sf::Sprite ending_sprite{bad_ending_texture};
+
     sf::Texture suitcase_icons_textures{};
     sf::Sprite suitcase_sprite{suitcase_icons_textures};
     Texture_changer suticase_icon_tex_changer{};
     static constexpr uint32_t KAREN_ICON_ID{1};
     static constexpr uint32_t SUS_ICON_ID{2};
     static constexpr uint32_t COWBOY_ICON_ID{3};
+    static constexpr uint32_t SUPERFAN_ICON_ID{4};
 
     sf::Texture npc_world_texture{};
 

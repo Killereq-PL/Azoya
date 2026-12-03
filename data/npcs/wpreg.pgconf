@@ -8,19 +8,19 @@
 ^0: 0^
 {Matka w ciąży}
 #Dialog background color
-0 0 255
+212 110 232
 #Dialog border color
-100 100 255
+192 71 205
 #Dialog text color
-0 0 0
+96 22 77
 #Input background color
-255 0 0
+212 110 232
 #Input border color
-255 100 100
+192 71 205
 #Input text color
-0 0 0
+96 22 77
 #Font sizes
-35 35
+65 65
 
 %0%
 [1: 1] Nie mogę uwierzyć, że walizki się pomieszały! ~2~

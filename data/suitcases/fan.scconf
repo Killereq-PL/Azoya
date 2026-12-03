@@ -1,0 +1,211 @@
+#0-NOTHING 1-SHIRT 2-LAPTOP 3-FOKA 4-KOMIKS 5 - REVEAL
+../../../img/suitcases/fan_items.png
+#Texture variant size
+1024 787
+
+^0: 0^
+{}
+#Dialog background color
+200 150 0
+#Dialog border color
+255 255 0
+#Dialog text color
+0 0 0
+#Input background color
+200 150 0
+#Input border color
+255 255 0
+#Input text color
+0 0 0
+#Font sizes
+35 35
+
+#################
+# Pre notes pre laptop #
+################
+[1: 0] Co chcesz zbadać w walizce? ~?1~
+
+#Shirt
+[2: 1] Widzisz limitowaną, super rzadką koszulkę z Andersenem z popularnej serii "Kury vs Kombajny". ~3~
+[3: 1] Jesteś w szoku iż wiedziałeś co znajduje się na koszulce. ~4~
+[4: 1] W każdym razie to naprawdę ładna koszulka ~5~
+[5: 1] Gdybyś miał choć o grosz mniej samokontroli już byś wracał do domu z koszulką w rękach... ~1~
+
+#Zeszyt
+[6: 4] ... ~7~
+[7: 4] ............. ~8~
+[8: 4] Są rzeczy... ~9~
+[9: 4] Których nie można odwidzieć... ~16~
+
+#foka
+[10: 3] Ale spasiona foka! ~1~
+
+#Laptop
+[11: 2] Laptop jest chroniony hasłem ~12~
+[12: 2] Dostrzegasz karteczkę z napisem: ,,Hasło - ulubiona postać" ~13~
+[13: 2] Co wpisujesz? ~?2~
+
+[14: 2] Błędne hasło! Pozostałe próby przed samodestrukcją: 1 ~38~
+
+##############
+# notes pre laptop #
+##############
+[15: 0] ~15~
+[16: 0] Co chcesz zbadać w walizce? ~?3~
+
+#Shirt 2
+[17: 1] Widzisz limitowaną, super rzadką koszulkę z Andersenem z popularnej serii "Kury vs Kombajny". ~18~
+[18: 1] Jesteś w szoku iż wiedziałeś kto jest na koszulce. ~19~
+[19: 1] W każdym razie to naprawdę ładna koszulka ~20~
+[20: 1] Gdybyś miał choć o grosz mniej samokontroli już byś wracał do domu z koszulką w rękach... ~16~
+
+#Foka 2
+[21: 3] Ale spasiona foka! ~16~
+
+#Zeszyt 2
+[22: 0] Nie chcesz ponownie oglądać tego zeszytu. ~16~
+
+#Laptop
+[23: 2] Laptop jest chroniony hasłem ~24~
+[24: 2] Dostrzegasz karteczkę z napisem: ,,Hasło - ulubiona postać" ~25~
+[25: 2] Co wpisujesz? ~?4~
+
+[26: 2] Błędne hasło! Pozostałe próby przed samodestrukcją: 1 ~47~
+
+##############
+# pre notes laptop #
+##############
+[27: 0] ~28~
+[28: 0] Co chcesz zbadać w walizce? ~?5~
+
+#Shirt
+[29:  1] Widzisz limitowaną, super rzadką koszulkę z Andersenem z popularnej serii "Kury vs Kombajny". ~30~
+[30:  1] Jesteś w szoku iż wiedziałeś co znajduje się na koszulce. ~31~
+[31:  1] W każdym razie to naprawdę ładna koszulka ~32~
+[32:  1] Gdybyś miał choć o grosz mniej samokontroli już byś wracał do domu z koszulką w rękach... ~28~
+
+#Zeszyt
+[33:  4] ... ~34~
+[34:  4] ............. ~35~
+[35:  4] Są rzeczy... ~36~
+[36:  4] Których nie można odwidzieć... ~40~
+
+#foka
+[37:  3] Ale spasiona foka! ~28~
+
+#Laptop
+[38:  2] Co wpisujesz? ~?6~
+
+############
+# Notes laptop #
+############
+
+[39: 0] ~40~
+[40: 0] Co chcesz zbadać w walizce? ~?7~
+
+#Shirt 2
+[41: 1] Widzisz limitowaną, super rzadką koszulkę z Andersenem z popularnej serii "Kury vs Kombajny". ~42~
+[42: 1] Jesteś w szoku iż wiedziałeś kto jest na koszulce. ~43~
+[43: 1] W każdym razie to naprawdę ładna koszulka ~44~
+[44: 1] Gdybyś miał choć o grosz mniej samokontroli już byś wracał do domu z koszulką w rękach... ~40~
+
+#Zeszyt 2
+[45: 0] Nie chcesz ponownie oglądać tego zeszytu. ~40~
+
+#foka
+[46:  3] Ale spasiona foka! ~40~
+
+#Laptop
+[47:  2] Co wpisujesz? ~?8~
+
+[48: 5] Poprawne hasło! ~49~
+[49: 5] Już wiesz kto jest właścicielem tej walizki.... ~50 &1~
+[50 : 0] ~51~
+[51: 0] Już wiesz kto jest właścicielem tej walizki... ~50~
+
+[52:  2] Błędne hasło! Inicjalizuję auto destrukcję! ~53~
+[53:  0] ~52 &2~ 
+
+@@@
+
+#################
+# Pre notes pre laptop #
+#################
+?1: 0?
+~2~ Koszulka 
+~11~ Laptop
+~10~ Foka
+~6~ Zeszyt
+~0~ Odejdź
+?
+
+?2: 2?
+~14~ Koko
+~48~ Andersen
+~14~ Kombajn
+~14~ Max
+~1~ Odejdź
+?
+
+##############
+# Notes pre laptop #
+##############
+
+?3: 0?
+~17~ Koszulka 
+~23~ Laptop
+~21~ Foka
+~22~ Zeszyt
+~15~ Odejdź
+?
+
+?4: 2?
+~52~ Koko
+~48~ Andersen
+~52~ Kombajn
+~52~ Max
+~16~ Odejdź
+?
+
+##############
+# Pre notes laptop #
+##############
+
+?5: 0?
+~29~ Koszulka 
+~23~ Laptop
+~37~ Foka
+~33~ Zeszyt
+~27~ Odejdź
+?
+
+?6: 2?
+~52~ Koko
+~48~ Andersen
+~52~ Kombajn
+~52~ Max
+~28~ Odejdź
+?
+
+############
+# Notes laptop  #
+############
+
+?7: 0?
+~41~ Koszulka 
+~47~ Laptop
+~46~ Foka
+~45~ Zeszyt
+~39~ Odejdź
+?
+
+?8: 2?
+~52~ Koko
+~48~ Andersen
+~52~ Kombajn
+~52~ Max
+~40~ Odejdź
+?
+
+&1& W2 find
+&2& Bad ending

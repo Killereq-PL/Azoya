@@ -8,21 +8,65 @@
 ^0: 0^
 {Pracownik lotniska}
 #Dialog background color
-0 0 255
+103 127 245
 #Dialog border color
-100 100 255
+50 54 210
 #Dialog text color
-0 0 0
+18 24 82
 #Input background color
-255 0 0
+103 127 245
 #Input border color
-255 100 100
+50 54 210
 #Input text color
-0 0 0
+18 24 82
 #Font sizes
-35 35
+65 65
 
 %0%
-[1: 1] Test1 ~2~
-[2: 2] Test2 ~0~
+[1: 1] Witajcie towarzyszu! ~2~
+[2: 1] Mam dla was przykrą wiadomość. ~3~
+[3: 2] Wasz walizka się zapodziała. ~4~
+[4: 1] Nasze służby robią co w ich mocy by je odnaleźć. ~5~
+[5: 2] Możesz jednak pomóc nam je znaleźć. ~6~
+[6: 1] Dopasuj proszę walizki z lewego rogu do odpowiednich osób! ~7~
+[7: 2] Tylko pamiętaj. Musisz mieć pewność, że to ta osoba! ~8~
+[8: 1] Gdybyś znalazł coś dziwnego. Zgłoś to do mnie! ~9~
 
+[9: 1] ~10~
+[10: 2] Gdybyś znalazł coś dziwnego. Zgłoś to do mnie! ~9~
+
+$W4 find$ ~11~
+[11: 2] ~12~
+[12: 2] Znalazłeś coś podejrzanego? ~?1~
+[13: 1] Dobrze. Jakbyś coś znalazł zgłoś to do mnie! ~11~
+
+[14: 2] To świetnie. Co to je... ~15 &1~
+[15: 2] ~14~
+
+$Bomb defuse$ ~16~
+[16: 2] ~17~
+[17: 2] Znalazłeś coś podejrzanego? ~?2~
+[18: 1] Dobrze. Jakbyś coś znalazł zgłoś to do mnie! ~11~
+
+[19: 2] To świetnie. Co to jest? ~20~
+[20: 1] Bomba?! ~21~
+[21: 2] Dobrze, że to zgłosiłeś! ~22~
+[22: 1] Uratowałeś lotnisko! ~23~
+[23: 2] A tu proszę: Twoja walizka. ~24~
+[24: 1] Do zobaczenia! ~25 &2~
+[25: 2] ~25~
+
+@@@@@
+
+?1: 1?
+~14~ Tak
+~13~ Nie
+?
+
+?2: 1?
+~19~ Tak
+~18~ Nie
+?
+
+&1& Bad ending
+&2& Good ending

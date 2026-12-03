@@ -6,19 +6,19 @@
 ^0: 0^
 {}
 #Dialog background color
-200 150 0
+180 96 104
 #Dialog border color
-255 255 0
+64 40 41
 #Dialog text color
-0 0 0
+18 12 12
 #Input background color
-200 150 0
+180 96 104
 #Input border color
-255 255 0
+64 40 41
 #Input text color
-0 0 0
+18 12 12
 #Font sizes
-35 35
+65 35
 
 %0%
 [1: 0] Co chcesz zbadać w walizce? ~?1~
@@ -47,7 +47,26 @@
 #######
 # Bomb  #
 #######
-[17 : 1] Bomba... ~1~
+[17 : 1] MEGA BOMBOWY QUIZ ROZBRAJAJĄCY! ~18 &1~
+[18: 1] Pytanie 1! ~19~
+[19: 1] Ile bitów ma bajt? ~?3~
+
+[20: 1] Poprawna odpowiedź! ~21~
+[21: 1] Pytanie 2! ~22~
+[22: 1] Na jakim systemie liczbowym działa komputer? ~?4~
+[23: 1] Poprawna odpowiedź! ~24~
+[24: 1] Pytanie OSTATNIE! ~25~
+[25: 1] Co wykonuje obliczenia w komputerze? ~?5~
+
+
+[26: 1] Zła odpowiedź! ~27~
+[27: 1] DETONACJA ~28 &2~ 
+[28: 1] ~27~
+
+[29: 1] BOMBA ROZBROJONA! ~30~
+[30: 1] Udało się! ~32~
+[31: 1] ~32~
+[32: 1] Tylko... komu zwrócić tą walizkę? ~31 &3~
 
 @@@@@
 
@@ -66,6 +85,28 @@
 ~1~ Nie
 ?
 
+?3: 1?
+~20~ 8
+~26~ 10
+~26~ 5
+~26~ 256
+?
+
+?4: 1?
+~26~ Ósemkowym
+~26~ Dziesiętnym
+~23~ Dwójkowym
+~26~ Szesnastkowym
+?
+
+?5: 1?
+~26~ Klawiatura
+~29~ Procesor
+~26~ Monitor
+~26~ Andersen
+?
+
 &1& W4 find
 &2& Bad ending
 &3& Bomb defuse
+

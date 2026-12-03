@@ -6,53 +6,70 @@
 ^0: 0^
 {}
 #Dialog background color
-200 30 226
+184 50 184
 #Dialog border color
-110 40 120
+88 24 88
 #Dialog text color
-0 0 0
+55 15 55
 #Input background color
-200 30 226
+184 50 184
 #Input border color
-110 40 120
+88 24 88
 #Input text color
-0 0 0
+55 15 55
 #Font sizes
-35 35
+65 35
 
 ^1: 0^
 {Jakaś pani}
 #Dialog background color
-30 200 226
+213 101 128
 #Dialog border color
-40 115 120
+178 48 79
 #Dialog text color
-0 0 0
+82 22 36
 #Input background color
-200 30 226
+213 10 128
 #Input border color
-110 40 120
+178 48 79
 #Input text color
-0 0 0
+82 22 36
 #Font sizes
-35 35
+65 35
 
 ^2: 0^
 {Jakiś człowiek}
 #Dialog background color
-30 200 226
+162 158 0
 #Dialog border color
-40 115 120
+116 113 0
 #Dialog text color
-0 0 0
+58 57 0
 #Input background color
-200 30 226
+162 158 0
 #Input border color
-110 40 120
+116 113 0
 #Input text color
-0 0 0
+58 57 0
 #Font sizes
-35 35
+65 35
+
+^3: 0^
+{}
+#Dialog background color
+184 50 184
+#Dialog border color
+88 24 88
+#Dialog text color
+55 15 55
+#Input background color
+184 50 184
+#Input border color
+88 24 88
+#Input text color
+55 15 55
+#Font sizes
+65 65
 
 [1: 0] Co chcesz zbadać w walizce? ~?1~
 
@@ -217,6 +234,8 @@
 ~35~ 609 524 648
 ?
 
+%3%
+
 ?5: 2?
 ~48~ Tak
 ~50~ Nie
@@ -229,9 +248,11 @@
 ~52~ 609 524 648
 ?
 
+%3%
+
 ?7: 2?
 ~66~ Tak
 ~68~ Nie
 ?
 
-&1& W2 find
+&1& W3 find

@@ -2,6 +2,7 @@
 #define AZOYA_TEXTURE_CHANGER_HPP
 
 #include <SFML/Graphics.hpp>
+#include <cstdint>
 
 namespace azoya
 {
@@ -15,7 +16,7 @@ public:
 private:
     sf::Vector2i texture_size{};
     sf::Vector2i variant_size{};
-    uint colums_amount{};
+    uint32_t colums_amount{};
 };
 
 }
