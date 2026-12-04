@@ -6,19 +6,21 @@
 ^0: 0^
 {}
 #Dialog background color
-200 150 0
+224 132 132
 #Dialog border color
-255 255 0
+39 137 203
 #Dialog text color
-0 0 0
+74 22 22
 #Input background color
-200 150 0
+224 132 132
 #Input border color
-255 255 0
+39 137 203
 #Input text color
-0 0 0
+74 22 22
 #Font sizes
 35 35
+
+%0%
 
 #################
 # Pre notes pre laptop #
@@ -50,7 +52,7 @@
 ##############
 # notes pre laptop #
 ##############
-[15: 0] ~15~
+[15: 0] ~16~
 [16: 0] Co chcesz zbadać w walizce? ~?3~
 
 #Shirt 2
@@ -126,6 +128,8 @@
 [52:  2] Błędne hasło! Inicjalizuję auto destrukcję! ~53~
 [53:  0] ~52 &2~ 
 
+[54: 2] Błędne hasło! Pozostałe próby przed samodestrukcją: 1 ~47~
+
 @@@
 
 #################
@@ -160,10 +164,10 @@
 ?
 
 ?4: 2?
-~52~ Koko
+~54~ Koko
 ~48~ Andersen
-~52~ Kombajn
-~52~ Max
+~54~ Kombajn
+~54~ Max
 ~16~ Odejdź
 ?
 

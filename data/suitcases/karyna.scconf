@@ -71,6 +71,24 @@
 #Font sizes
 65 65
 
+^4: 0^
+{}
+#Dialog background color
+184 50 184
+#Dialog border color
+88 24 88
+#Dialog text color
+55 15 55
+#Input background color
+184 50 184
+#Input border color
+88 24 88
+#Input text color
+55 15 55
+#Font sizes
+65 95
+
+%0%
 [1: 0] Co chcesz zbadać w walizce? ~?1~
 
 #Ubrania
@@ -206,17 +224,21 @@
 
 ?1: 0?
 ~2~ Ubrania
-~4~ Rekina z nogami
+~4~   Rekina z nogami
 ~9~ Słoik
 ~12~ Zeszyt
 ~14~ Telefon
 ~0~ Odejdź
 ?
-
+ 
+%4%
+ 
 ?2: 3?
 ~15~ Tak
 ~1~ Nie
 ?
+
+%0%
 
 ?3: 0?
 ~18~ Ubrania
@@ -234,18 +256,20 @@
 ~35~ 609 524 648
 ?
 
-%3%
+%4%
 
 ?5: 2?
 ~48~ Tak
 ~50~ Nie
 ?
 
+%3%
+
 ?6: 2?
-~52~ 676 767 676
-~52~ 533 345 626
+~53~ 676 767 676
+~53~ 533 345 626
 ~54~ 693 386 803
-~52~ 609 524 648
+~53~ 609 524 648
 ?
 
 %3%

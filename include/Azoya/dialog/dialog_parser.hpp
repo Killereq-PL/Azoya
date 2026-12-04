@@ -21,7 +21,7 @@ public:
 
     static void Parse_fonts(const std::filesystem::path & path);
     static sf::Font & Get_font(uint32_t id);
-//
+
 private:
     void Parse_line(std::wstring_view line);
 

@@ -37,7 +37,7 @@
 #Input text color
 79 60 33
 #Font sizes
-35 35
+65 65
 
 ^2: 0^
 {fan KDZKPW}
@@ -85,9 +85,9 @@ $W2 find$ ~11~
 %1%
 [16: 1] Kiwasz głąwą na tak. ~17~
 %2%
-[17: 4] I widziałeś też... "Ten" komiks...? ~18~
+[17: 5] I widziałeś też... "Ten" komiks...? ~18~
 %1%
-[18: 4] Patrzysz się na nią niezręcznie ~19~
+[18: 5] Patrzysz się na nią niezręcznie ~19~
 %2%
 [19: 3] A! T-TO NIE JEST TO O CZYM MYŚLISZ!! PRZYSIĘGAM!!! ~20~
 [20: 3] Ja poprostu bardzo lubię tą serię!! Jest to klasyka literatury!! Każdy zna "Kury vs Kombajny" co nie!? ~21~

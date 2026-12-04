@@ -46,7 +46,7 @@ $W4 find$ ~11~
 $Bomb defuse$ ~16~
 [16: 2] ~17~
 [17: 2] Znalazłeś coś podejrzanego? ~?2~
-[18: 1] Dobrze. Jakbyś coś znalazł zgłoś to do mnie! ~11~
+[18: 1] Dobrze. Jakbyś coś znalazł zgłoś to do mnie! ~16~
 
 [19: 2] To świetnie. Co to jest? ~20~
 [20: 1] Bomba?! ~21~

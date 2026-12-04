@@ -11,7 +11,7 @@ sf::Font & azoya::Dialog_parser::Get_font(uint32_t id)
 void azoya::Dialog_parser::Parse_fonts(const std::filesystem::path& path)
 {
     std::wifstream file;
-    file.imbue(std::locale("C.UTF-8"));
+    file.imbue(std::locale(std::locale::classic(), new std::codecvt_utf8<wchar_t>()));
     file.open(path);
     if(!file)
     {

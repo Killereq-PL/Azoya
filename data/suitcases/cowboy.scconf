@@ -20,6 +20,23 @@
 #Font sizes
 65 35
 
+^1: 0^
+{}
+#Dialog background color
+166 155 114
+#Dialog border color
+116 88 38
+#Dialog text color
+57 43 19
+#Input background color
+166 155 114
+#Input border color
+116 88 38
+#Input text color
+57 43 19
+#Font sizes
+65 95
+
 [1: 0] Co chcesz zbadać w walizce? ~?1~
 
 #Lasso
@@ -50,6 +67,8 @@
 ~7~ Album
 ~0~ Odejdź
 ?
+
+%1%
 
 ?2: 4?
 ~9~ Tak

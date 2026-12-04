@@ -2,7 +2,6 @@
 #define AZOYA_TEXTURE_CHANGER_HPP
 
 #include <SFML/Graphics.hpp>
-#include <cstdint>
 
 namespace azoya
 {

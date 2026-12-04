@@ -7,7 +7,7 @@ azoya::Npc azoya::Npc_parser::Parse_npc_config_file(const std::filesystem::path 
     line_count = 0;
 
     std::wifstream file;
-    file.imbue(std::locale("C.UTF-8"));
+    file.imbue(std::locale(std::locale::classic(), new std::codecvt_utf8<wchar_t>()));
     file.open(path);
     if(!file)
     {

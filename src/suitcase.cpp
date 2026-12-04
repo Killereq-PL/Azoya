@@ -4,7 +4,7 @@
 void azoya::Suitcase::Init(const std::filesystem::path & path)
 {
     std::wifstream file;
-    file.imbue(std::locale("C.UTF-8"));
+    file.imbue(std::locale(std::locale::classic(), new std::codecvt_utf8<wchar_t>()));
     file.open(path);
     if(!file)
     {
