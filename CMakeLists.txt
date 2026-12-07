@@ -27,9 +27,25 @@ set(GAME_SRC ${CMAKE_CURRENT_LIST_DIR}/src/main.cpp
              ${CMAKE_CURRENT_LIST_DIR}/src/npc_parser.cpp
              ${CMAKE_CURRENT_LIST_DIR}/src/suitcase.cpp)
 
+set(ASSET_PACKER_SRC ${CMAKE_CURRENT_LIST_DIR}/src/asset_packer/packer.cpp)
+
+# Build main executable
 add_executable(game ${GAME_SRC} ${DIALOG_SRC})
+
 target_include_directories(game PUBLIC include/)
 target_compile_features(game PRIVATE cxx_std_23)
 target_link_libraries(game PRIVATE SFML::Graphics SFML::Audio)
+
+# Build asset packer and run post build
+add_executable(asset_packer ${ASSET_PACKER_SRC})
+
+target_include_directories(asset_packer PUBLIC include/Azoya/asset_packer)
+target_compile_features(asset_packer PRIVATE cxx_std_23)
+
+add_custom_target(
+  pack_assets ALL
+  COMMAND asset_packer
+  # DEPENDS assets.bin
+)
 
 install(TARGETS game RUNTIME DESTINATION bin)
